@@ -1,40 +1,75 @@
 # Dial
 
-###### Your Surface Dial on Mac.
+Your Surface Dial on Mac.
 
-> [!WARNING]
-> This project is currently working in progress.
+Dial is a macOS menu bar app for a Microsoft Surface Dial. It reads the dial over HID and maps rotation, click, double-click, and press-and-hold onto system actions and custom shortcuts.
 
-> [!NOTE]
-> This project is based on [MacDial,](https://github.com/andreasjhkarlsson/mac-dial) with a modern UI and many useful features implemented.
+This project is a work in progress. It is based on [MacDial](https://github.com/andreasjhkarlsson/mac-dial).
 
-## Development Goals
+Documentation:
 
-### ~~Base Logic~~
+- [User guide](docs/user-guide.md)
+- [Controllers](docs/controllers.md)
+- [Building](docs/building.md)
+- [Architecture](docs/architecture.md)
+- [Current status](docs/status.md)
 
-- [X] Dial connection
-- [X] Device events
-  - [X] Configurable dialing direction
-  - [X] Configurable dialing sensitivity
-- [X] Controller interfaces
+## Requirements
+
+- macOS 14.4 or later
+- Xcode
+- A paired Surface Dial
+- Accessibility permission
+
+## Quick start
+
+```bash
+git clone --recurse-submodules https://github.com/skipchilat/surface-dial.git
+cd surface-dial
+./build_hidapi.sh
+open Dial.xcodeproj
+```
+
+`build_hidapi.sh` needs CMake. Full build, signing, and fallback compile steps are in [docs/building.md](docs/building.md).
+
+The Xcode project currently signs with team `7XRF3J9RS4`. Set the team to your Apple Development identity before a signed run.
+
+## Current goals
+
+### Base logic
+
+- [x] Dial connection
+- [x] Device events
+  - [x] Configurable dialing direction
+  - [x] Configurable dialing sensitivity
+- [x] Controller interfaces
 
 ### UI
 
-- [X] Status bar button with menu
-- [X] Circular dialing plane
-  - [X] Edge / corner auto absorb
-  - [X] A better look with custom icons
-- [X] Settings window
+- [x] Status bar button with menu
+- [ ] Circular dialing plane
+  - [ ] Edge / corner auto absorb
+  - [x] Custom controller icons
+- [x] Settings window
+  - [ ] Dial Menu settings page
 
 ### Functions
 
-- [X] Default controllers
-  - [X] Scroll
-  - [X] Playback
-  - [X] Mission
-  - [X] Luminance
-- [X] Custom shortcut controllers
-  - [X] Data storage
-  - [X] Preference UI
-    - [X] Named label
-    - [X] SF icon chooser
+- [x] Default controllers
+  - [x] Scroll
+  - [x] Playback
+  - [x] Mission
+  - [x] Brightness
+- [x] Custom shortcut controllers
+  - [x] Data storage
+  - [x] Preference UI
+    - [x] Named label
+    - [x] SF icon chooser
+- [ ] Import and export of configurations
+- [ ] In-app update checks
+
+See [docs/status.md](docs/status.md) for unfinished work and known issues.
+
+## License
+
+MIT. See [LICENSE](LICENSE). The copyright line in that file is the MacDial notice from Andreas Karlsson, 2021.
