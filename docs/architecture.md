@@ -1,6 +1,6 @@
 # Architecture
 
-Dial is a SwiftUI macOS app with a small HID device layer. One process owns the menu bar extra, the settings window, and the Surface Dial connection.
+Dial is a SwiftUI macOS app that makes a Microsoft Surface Dial work on a Mac. It has a small HID device layer. One process owns the menu bar extra, the settings window, and the Surface Dial connection.
 
 ## Runtime overview
 

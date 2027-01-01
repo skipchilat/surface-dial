@@ -1,6 +1,6 @@
 # Current status
 
-The root README still describes Dial as a work in progress. This page records the source as it stands.
+Dial is the macOS app that makes a Microsoft Surface Dial work on a Mac. The root README still describes Dial as a work in progress. This page records the source as it stands.
 
 ## Working
 
@@ -31,6 +31,6 @@ The root README still describes Dial as a work in progress. This page records th
 - `build_hidapi.sh` requires CMake. The script looks on `PATH`, then in `/opt/homebrew/bin`, `/usr/local/bin`, and `/Applications/CMake.app`.
 - Update checks report the latest GitHub release and can open that release page. They do not download or install a new build. If the repository has no published release, a manual check says so.
 
-## README checklist vs source
+## README vs source
 
-The source now supports the base logic, status bar, settings window, built-in controllers, shortcut preference UI, circular dialing plane, edge/corner absorb, Dial Menu settings, import/export, and update checks.
+The root README summarizes Mac setup, first launch, and the current feature set. This page remains the detailed record of working behavior and known issues.

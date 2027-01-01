@@ -1,6 +1,6 @@
 # User guide
 
-Dial is a menu bar utility. It has no Dock icon while it is running, except when the About window is open.
+Dial is a Mac menu bar utility that makes a Microsoft Surface Dial work on macOS. It has no Dock icon while it is running, except when the About window is open.
 
 ## Requirements
 

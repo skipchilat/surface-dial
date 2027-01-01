@@ -1,6 +1,6 @@
 # Building
 
-Dial is an Xcode macOS app. The HID stack is the `hidapi` git submodule. Swift packages are resolved by Xcode.
+Dial is an Xcode macOS app that makes a Microsoft Surface Dial work on a Mac. The HID stack is the `hidapi` git submodule. Swift packages are resolved by Xcode.
 
 ## Prerequisites
 

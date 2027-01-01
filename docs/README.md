@@ -1,6 +1,6 @@
 # Dial documentation
 
-Dial is a macOS menu bar app that drives a Microsoft Surface Dial. These pages describe the current source tree.
+Dial is a macOS menu bar app that makes a Microsoft Surface Dial work on a Mac. These pages describe the current source tree.
 
 Start here:
 

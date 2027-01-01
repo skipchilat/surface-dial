@@ -1,6 +1,6 @@
 # Controllers
 
-A controller receives dial events and performs an action. Dial ships built-in controllers and supports custom shortcut controllers.
+A controller receives Surface Dial events and performs a Mac action. Dial ships built-in controllers and supports custom shortcut controllers.
 
 Built-in controllers cannot be renamed or reconfigured. Their detail pane shows a description of the intended actions.
 
