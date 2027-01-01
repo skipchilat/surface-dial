@@ -56,7 +56,8 @@ struct GeneralSettingsView: View {
                     Image(systemSymbol: isConnected ? .checkmarkCircleFill : .arrowTriangle2CirclepathCircleFill)
                         .imageScale(.large)
                 }
-                .popoverTip(connectViaBluetoothTip, arrowEdge: .trailing)
+                .popoverTip(connectViaBluetoothTip, arrowEdge: .bottom)
+                .tipViewStyle(ConnectViaBluetoothTipStyle())
                 .buttonStyle(.borderless)
                 .controlSize(.extraLarge)
                 .tint(isConnected ? .green : .red)
