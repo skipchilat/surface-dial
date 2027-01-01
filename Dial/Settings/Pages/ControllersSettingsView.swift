@@ -44,6 +44,7 @@ struct ControllersSettingsView: View {
                 }
                 .onMove { indexSet, destination in
                     activated.move(fromOffsets: indexSet, toOffset: destination)
+                    Defaults[.activatedControllerIDs] = activated
                     selected = nil
                 }
             }
@@ -57,6 +58,7 @@ struct ControllersSettingsView: View {
                 }
                 .onMove { indexSet, destination in
                     inactivated.move(fromOffsets: indexSet, toOffset: destination)
+                    Defaults[.inactivatedControllerIDs] = inactivated
                     selected = nil
                 }
             }

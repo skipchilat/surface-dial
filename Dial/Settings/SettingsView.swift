@@ -46,7 +46,7 @@ struct SettingsView: View {
                 .tabItem {
                     Tab.general.tabItemView
                 }
-                .frame(width: 450)
+                .frame(width: 760)
                 .fixedSize()
             
             DummyView() // This is actually unreachable
@@ -60,14 +60,14 @@ struct SettingsView: View {
                 .tabItem {
                     Tab.dialMenu.tabItemView
                 }
-                .frame(width: 450)
+                .frame(width: 760)
             
             MoreSettingsView()
                 .tag(Tab.more)
                 .tabItem {
                     Tab.more.tabItemView
                 }
-                .frame(width: 450)
+                .frame(width: 760)
                 .fixedSize()
         }
         .orSomeView(condition: selectedTab == .controllers) {
