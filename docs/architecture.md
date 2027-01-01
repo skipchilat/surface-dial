@@ -16,7 +16,7 @@ Surface Dial (Bluetooth HID)
         ▼
    SurfaceDial       click / double-click / hold / rotation staging
         │
-        ├── MainController     press-and-hold agent, controller cycling
+        ├── MainController     press-and-hold agent, controller cycling, dial menu
         └── current Controller Scroll, Playback, Brightness, Mission, or Shortcuts
                 │
                 ▼
@@ -37,8 +37,8 @@ Connection loop:
 2. Read the serial string and mark the device connected
 3. Buzz three times
 4. Write a feature report that sets 360 steps per turn and the haptic mode
-5. Block on `hid_read`
-6. On a failed read, drop the device and wait 1 second
+5. Read with `hid_read_timeout` so the loop can stop cleanly
+6. On a failed read, close the handle on the read thread, drop the device, and wait 1 second
 
 Input report `0x01` carries button state in byte 1 and rotation in bytes 2–3. Byte 3 `0x00` is clockwise; `0xFF` is counterclockwise. Parsed direction is then multiplied by the global direction setting.
 
@@ -47,7 +47,7 @@ Haptics:
 - Feature report `0x01` configures sensitivity and auto-trigger style (`0x03` buzz, `0x02` none)
 - Output report writes a buzz with a repeat count
 
-`hid_close` is commented out because it previously raised `EXC_BAD_ACCESS`. Disconnect currently drops the pointer and leaves the handle unclosed.
+Disconnect closes the HID handle on the read thread after the current read returns. `stop()` asks that thread to exit and waits for it, so `hid_close` is not called from the main thread while a read is in progress.
 
 The bridging header imports `hidapi.h` and declares private CoreGraphics connection APIs. Those CoreGraphics symbols are unused by the current Swift sources.
 
@@ -93,11 +93,14 @@ Accessibility trust is required for those events to reach other apps.
 | Menu bar extra | `MenuBarExtra` plus `MenuBarExtraAccess` for a custom icon view |
 | Settings | SwiftUI `Settings` scene with General, Controllers, Dial Menu, More |
 | Controllers editor | `NavigationSplitView` swapped in when the Controllers tab is selected |
+| Dial menu | Borderless `DialWindow` hosting SwiftUI `DialMenuView` |
 | About | Separate `NSWindow` hosting `AboutView` |
 
-`DialMenuView` still contains a commented radial menu. `SurfaceDial` also has a commented `DialWindow`. The live app shows the menu bar extra and settings window only.
+Press-and-hold shows `DialWindow`. The window ignores mouse events, joins all Spaces, and sits above normal windows. Placement uses `dialMenuAppearsAtCursor`. Edge and corner absorb shifts the window inward and rotates the icon ring. Thickness, animation, and cursor placement are edited on the Dial Menu settings tab.
 
-Settings persistence uses the Defaults package. Keys include haptics, sensitivity, direction, menu bar flags, dial-menu appearance values, and controller lists.
+The menu bar extra is inserted only when `menuBarItemEnabled` is on. If `menuBarItemAutoHidden` is on, the extra is removed while the dial is disconnected. Re-opening Dial while the extra is hidden opens Settings.
+
+Settings persistence uses the Defaults package. Keys include haptics, sensitivity, direction, menu bar flags, dial-menu appearance values, automatic update checks, and controller lists.
 
 ## Code layout
 
@@ -109,7 +112,7 @@ Dial/
   Utilities/         Input, permissions, event monitor, shortcuts
   Settings/          settings window and controller editors
   Menu Bar/          extra icon and menu
-  Dial Menu/         Segment shape; DialMenuView is commented out
+  Dial Menu/         DialWindow, DialMenuView, Segment shape
   View Auxiliaries/  About, shared views
   Extensions/        Defaults, symbols, strings
   Tips/              Bluetooth connection tip

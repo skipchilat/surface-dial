@@ -7,6 +7,42 @@
 
 import Foundation
 import AppKit
+import Defaults
+
+final class MenuBarVisibility: ObservableObject {
+    static let shared = MenuBarVisibility()
+    
+    @Published private(set) var isInserted: Bool = true
+    
+    private init() {
+        refresh()
+        
+        Task { @MainActor in
+            for await _ in Defaults.updates(.menuBarItemEnabled) {
+                self.refresh()
+            }
+        }
+        
+        Task { @MainActor in
+            for await _ in Defaults.updates(.menuBarItemAutoHidden) {
+                self.refresh()
+            }
+        }
+        
+        Task { @MainActor in
+            for await _ in observationTrackingStream({ dial.hardware.connectionStatus }) {
+                self.refresh()
+            }
+        }
+    }
+    
+    func refresh() {
+        let enabled = Defaults[.menuBarItemEnabled]
+        let autoHidden = Defaults[.menuBarItemAutoHidden]
+        let connected = dial.hardware.connectionStatus.isConnected
+        isInserted = enabled && !(autoHidden && !connected)
+    }
+}
 
 class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -15,11 +51,29 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // Force load dial instance
         print("!!! Force loaded \(dial) !!!")
         
+        _ = MenuBarVisibility.shared
         PermissionsManager.requestAccess()
+        
+        if Defaults[.automaticallyChecksForUpdates] {
+            UpdateChecker.check(presentResult: false)
+        }
     }
     
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         NSApp.setActivationPolicy(.accessory)
         return false
+    }
+    
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        MenuBarVisibility.shared.refresh()
+        if !MenuBarVisibility.shared.isInserted {
+            openSettings()
+        }
+        return true
+    }
+    
+    private func openSettings() {
+        NSApp.activate(ignoringOtherApps: true)
+        NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
     }
 }

@@ -21,6 +21,9 @@
 		2839A6F32BB7EB0000AFFFCE /* ShortcutsControllerConfigurationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2839A6F22BB7EB0000AFFFCE /* ShortcutsControllerConfigurationsView.swift */; };
 		284D34592BB925F20025F9BA /* DialMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 284D34582BB925F20025F9BA /* DialMenuView.swift */; };
 		284D345B2BB92DC40025F9BA /* Segment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 284D345A2BB92DC40025F9BA /* Segment.swift */; };
+		28F1A1022C00000100A1B2C3 /* DialWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28F1A1012C00000100A1B2C3 /* DialWindow.swift */; };
+		28F1A1042C00000100A1B2C3 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28F1A1032C00000100A1B2C3 /* UpdateChecker.swift */; };
+		28F1A1062C00000100A1B2C3 /* ConfigurationArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28F1A1052C00000100A1B2C3 /* ConfigurationArchive.swift */; };
 		285C9E4C2BB6F4D5003C6BAD /* ControllerEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 285C9E4B2BB6F4D5003C6BAD /* ControllerEntryView.swift */; };
 		285C9E4E2BB6F9C0003C6BAD /* ShortcutsControllerDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 285C9E4D2BB6F9C0003C6BAD /* ShortcutsControllerDetailsView.swift */; };
 		285C9E522BB6FE67003C6BAD /* ControllerIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 285C9E512BB6FE67003C6BAD /* ControllerIconView.swift */; };
@@ -88,6 +91,9 @@
 		2839A6F22BB7EB0000AFFFCE /* ShortcutsControllerConfigurationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutsControllerConfigurationsView.swift; sourceTree = "<group>"; };
 		284D34582BB925F20025F9BA /* DialMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialMenuView.swift; sourceTree = "<group>"; };
 		284D345A2BB92DC40025F9BA /* Segment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Segment.swift; sourceTree = "<group>"; };
+		28F1A1012C00000100A1B2C3 /* DialWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialWindow.swift; sourceTree = "<group>"; };
+		28F1A1032C00000100A1B2C3 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
+		28F1A1052C00000100A1B2C3 /* ConfigurationArchive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationArchive.swift; sourceTree = "<group>"; };
 		285C9E4B2BB6F4D5003C6BAD /* ControllerEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerEntryView.swift; sourceTree = "<group>"; };
 		285C9E4D2BB6F9C0003C6BAD /* ShortcutsControllerDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutsControllerDetailsView.swift; sourceTree = "<group>"; };
 		285C9E512BB6FE67003C6BAD /* ControllerIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerIconView.swift; sourceTree = "<group>"; };
@@ -171,6 +177,7 @@
 			isa = PBXGroup;
 			children = (
 				284D34582BB925F20025F9BA /* DialMenuView.swift */,
+				28F1A1012C00000100A1B2C3 /* DialWindow.swift */,
 				284D345A2BB92DC40025F9BA /* Segment.swift */,
 			);
 			path = "Dial Menu";
@@ -221,6 +228,8 @@
 				289B83FD2BADC44D00D56D43 /* PermissionsManager.swift */,
 				2821DA772BAEE8250017B5DD /* ObservationTrackingStream.swift */,
 				28DC1B632BB8082100EBE057 /* EventMonitor.swift */,
+				28F1A1032C00000100A1B2C3 /* UpdateChecker.swift */,
+				28F1A1052C00000100A1B2C3 /* ConfigurationArchive.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -480,6 +489,9 @@
 				289B84002BADC4F900D56D43 /* AppDelegate.swift in Sources */,
 				28DC1B662BB8101500EBE057 /* ModifierFlags+Extensions.swift in Sources */,
 				284D34592BB925F20025F9BA /* DialMenuView.swift in Sources */,
+				28F1A1022C00000100A1B2C3 /* DialWindow.swift in Sources */,
+				28F1A1042C00000100A1B2C3 /* UpdateChecker.swift in Sources */,
+				28F1A1062C00000100A1B2C3 /* ConfigurationArchive.swift in Sources */,
 				285C9E4C2BB6F4D5003C6BAD /* ControllerEntryView.swift in Sources */,
 				28DC1B622BB807DF00EBE057 /* KeyboardRecorderView.swift in Sources */,
 				2806E9C52BAC5ED600CD2AE2 /* BrigntnessController.swift in Sources */,

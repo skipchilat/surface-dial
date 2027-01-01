@@ -61,6 +61,7 @@ struct SettingsView: View {
                     Tab.dialMenu.tabItemView
                 }
                 .frame(width: 760)
+                .fixedSize()
             
             MoreSettingsView()
                 .tag(Tab.more)

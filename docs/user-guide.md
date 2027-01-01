@@ -50,9 +50,11 @@ Dial recognizes four hardware events: press, release, rotate clockwise, and rota
 | Press and rotate | Current controller’s pressed-rotation action |
 | Press and hold, then rotate | Cycle the activated controller list |
 
-Press-and-hold uses the system double-click interval. After that delay, the Main controller becomes the agent, the dial buzzes, and rotation moves through activated controllers. A click or rotation before the delay cancels the hold.
+Press-and-hold uses the system double-click interval. After that delay, the Main controller becomes the agent, the dial buzzes, the circular dial menu appears, and rotation moves through activated controllers. A click or rotation before the delay cancels the hold. A click, or a release after rotating, hides the menu.
 
-Controller cycling uses the physical rotation direction after the global direction setting is applied, then reverses that value. Wrapping happens only when the activated list has reached 10 controllers.
+Controller cycling uses the physical rotation direction after the global direction setting is applied, then reverses that value. Wrapping happens only when the activated list has reached 10 controllers. Each successful cycle buzzes when global haptics are on.
+
+The dial menu is a ring of activated controller icons. The current controller is highlighted, and its name is shown in the center. If **Appears at cursor** is on, the menu is centered on the pointer. Otherwise it is centered on the screen that contains the pointer. When the menu would cross a screen edge or corner, Dial shifts it inward and rotates the ring so the icons stay on screen.
 
 ## Settings
 
@@ -61,7 +63,7 @@ Open **Settings…** from the menu bar menu.
 ### General
 
 - Dial artwork, connection label, and reconnect button
-- Menu bar item toggles (see [Current status](status.md); these values are stored, and the menu bar extra currently stays visible)
+- Menu bar item toggles: show the menu bar item, and optionally hide it while the dial is disconnected. If the item is hidden, re-open Dial to show Settings.
 - Global haptic feedback
 - Sensitivity: Low, Medium, Natural, High, Extreme
 - Direction: Clockwise or Counterclockwise
@@ -97,19 +99,24 @@ Default activated controllers: Scroll, Playback, Brightness, Mission.
 
 ### Dial Menu
 
-This tab currently shows placeholder text. The on-screen circular menu is unfinished. See [Current status](status.md).
+- Preview of the circular menu
+- Thickness: Thin, Regular, Thick
+- Animation used when the ring rotates
+- **Appears at cursor**
 
 ### More…
 
 - Version string, with a copy button
-- Update check UI (the check currently prints to the console)
+- Automatic update checks, persisted across launches
+- **Check for Updates…**, which compares this build with the latest GitHub release of `skipchilat/surface-dial` and can open that release page
 - Accessibility status and **Request Access…**
-- Feedback button (opens a placeholder URL)
+- Feedback button, which opens a new GitHub issue on `skipchilat/surface-dial`
 - About window
+- Import and export of global configurations and controller data as JSON
 - Reset global configurations
 - Reset controller data
 
-Import and export controls are present and unfinished.
+Import asks for confirmation before replacing the current data.
 
 ## Permissions and privacy
 

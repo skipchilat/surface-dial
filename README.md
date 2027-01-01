@@ -47,11 +47,11 @@ The Xcode project currently signs with team `7XRF3J9RS4`. Set the team to your A
 ### UI
 
 - [x] Status bar button with menu
-- [ ] Circular dialing plane
-  - [ ] Edge / corner auto absorb
+- [x] Circular dialing plane
+  - [x] Edge / corner auto absorb
   - [x] Custom controller icons
 - [x] Settings window
-  - [ ] Dial Menu settings page
+  - [x] Dial Menu settings page
 
 ### Functions
 
@@ -65,8 +65,8 @@ The Xcode project currently signs with team `7XRF3J9RS4`. Set the team to your A
   - [x] Preference UI
     - [x] Named label
     - [x] SF icon chooser
-- [ ] Import and export of configurations
-- [ ] In-app update checks
+- [x] Import and export of configurations
+- [x] In-app update checks
 
 See [docs/status.md](docs/status.md) for unfinished work and known issues.
 

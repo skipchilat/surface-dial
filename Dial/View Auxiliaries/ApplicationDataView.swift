@@ -19,25 +19,21 @@ struct ApplicationDataView: View {
                 
                 Spacer()
                 
-                // Import
-                
                 Button {
-                    
+                    ConfigurationArchive.importGlobal()
                 } label: {
                     Image(systemSymbol: .trayAndArrowDown)
                         .frame(width: 20)
                 }
                 
-                // Export
-                
-                ShareLink(item: "Test") {
+                Button {
+                    ConfigurationArchive.exportGlobal()
+                } label: {
                     Image(systemSymbol: .squareAndArrowUp)
                         .frame(width: 20)
                 }
                 
                 Divider()
-                
-                // Reset
                 
                 Button("Reset") {
                     isShowingRestoreGlobalConfigurationsDialog = true
@@ -60,25 +56,21 @@ struct ApplicationDataView: View {
                 
                 Spacer()
                 
-                // Import
-                
                 Button {
-                    
+                    ConfigurationArchive.importControllers()
                 } label: {
                     Image(systemSymbol: .trayAndArrowDown)
                         .frame(width: 20)
                 }
                 
-                // Export
-                
-                ShareLink(item: "Test") {
+                Button {
+                    ConfigurationArchive.exportControllers()
+                } label: {
                     Image(systemSymbol: .squareAndArrowUp)
                         .frame(width: 20)
                 }
                 
                 Divider()
-                
-                // Reset
                 
                 Button("Reset", role: .destructive) {
                     isShowingRestoreControllersDataDialog = true
@@ -105,7 +97,10 @@ struct ApplicationDataView: View {
             .menuBarItemEnabled,
             .menuBarItemAutoHidden,
             .globalSensitivity,
-            .globalDirection
+            .globalDirection,
+            .dialMenuThickness,
+            .dialMenuAnimation,
+            .dialMenuAppearsAtCursor
         )
         
         print("!!! Reset all global configurations !!!")

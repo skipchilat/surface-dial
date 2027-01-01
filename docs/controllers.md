@@ -100,4 +100,4 @@ Main is an internal agent. The default activated list contains Scroll, Playback,
 - Click leaves agent mode
 - Release after a hold that never rotated also leaves agent mode
 
-The on-screen dial window that Main used to show is commented out.
+While Main is the agent, Dial shows the circular dial menu. Clicking, or releasing after a rotate, hides it.

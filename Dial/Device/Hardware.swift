@@ -140,8 +140,7 @@ extension Hardware {
         if let dev = self.dev {
             print("Device disconnected.")
             
-            // TODO: EXC_BAD_ACCESS, why?
-            //hid_close(dev)
+            hid_close(dev)
             
             self.dev = nil
             connectionStatus = .disconnected
@@ -221,9 +220,13 @@ extension Hardware {
     func read() -> InputReport? {
         guard let dev = self.dev else { return nil }
         
-        let readBytes = hid_read(dev, readBuffer.pointer, readBuffer.size)
+        let readBytes = hid_read_timeout(dev, readBuffer.pointer, readBuffer.size, 100)
         
-        if readBytes <= 0 {
+        if readBytes == 0 {
+            return nil
+        }
+        
+        if readBytes < 0 {
             disconnect()
             return nil
         }
@@ -255,7 +258,6 @@ extension Hardware {
         
         if let thread {
             semaphore.signal()
-            disconnect()
             
             while !thread.isFinished {}
             self.thread = nil
@@ -273,7 +275,7 @@ extension Hardware {
                 }
             }
             
-            while isConnected {
+            while isConnected && isRunning {
                 switch read() {
                 case .dial(let buttonState, let direction):
                     let previousButtonState = lastButtonState
@@ -298,9 +300,15 @@ extension Hardware {
                 }
             }
             
+            if !isRunning {
+                break
+            }
+            
             print("Waiting for 1 second before next try.")
             let _ = semaphore.wait(timeout: .now().advanced(by: .seconds(1)))
         }
+        
+        disconnect()
     }
 }
 

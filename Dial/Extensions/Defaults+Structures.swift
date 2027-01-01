@@ -211,6 +211,10 @@ enum DialMenuThickness: CaseIterable, Codable, Defaults.Serializable {
     }
 }
 
+extension DialMenuThickness: Identifiable {
+    var id: Self { self }
+}
+
 extension DialMenuThickness: SymbolRepresentable {
     var symbol: SFSafeSymbols.SFSymbol {
         switch self {
@@ -262,6 +266,10 @@ enum DialMenuAnimation: CaseIterable, Codable, Defaults.Serializable {
         default: nil
         }
     }
+}
+
+extension DialMenuAnimation: Identifiable {
+    var id: Self { self }
 }
 
 extension DialMenuAnimation: SymbolRepresentable {

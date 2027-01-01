@@ -19,6 +19,7 @@ extension Defaults.Keys {
     static let dialMenuThickness = Key<DialMenuThickness>("dialMenuThickness", default: .regular)
     static let dialMenuAnimation = Key<DialMenuAnimation>("dialMenuAnimation", default: .easeInOut)
     static let dialMenuAppearsAtCursor = Key<Bool>("dialMenuAppearsAtCursor", default: false)
+    static let automaticallyChecksForUpdates = Key<Bool>("automaticallyChecksForUpdates", default: false)
     
     static let activatedControllerIDs: Key<[ControllerID]> = {
         Task { @MainActor in
@@ -118,7 +119,7 @@ extension Defaults {
         if wrap || inRange {
             let controller = Defaults[.activatedControllerIDs][(cycledIndex + count) % count]
             Defaults[.currentControllerID] = controller
-            // TODO: Buzz
+            dial.hardware.buzz()
         }
     }
 }

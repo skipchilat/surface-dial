@@ -37,7 +37,7 @@ struct AboutView: View {
             
             VStack {
                 Button {
-                    openURL(URL(string: "https://github.com/NNN-Studio/Dial")!)
+                    openURL(UpdateChecker.repositoryURL)
                 } label: {
                     Text("GitHub")
                         .foregroundColor(.primary)
@@ -58,7 +58,7 @@ struct AboutView: View {
                 }
             }
             
-            Link(destination: URL(string: "https://github.com/NNN-Studio/Dial/blob/main/LICENSE")!) {
+            Link(destination: UpdateChecker.licenseURL) {
                 Text("MIT License")
                     .underline()
                     .font(.caption)
