@@ -92,7 +92,7 @@ Accessibility trust is required for those events to reach other apps.
 |---|---|
 | Menu bar extra | `MenuBarExtra` plus `MenuBarExtraAccess` for a custom icon view |
 | Settings | SwiftUI `Settings` scene with General, Controllers, Dial Menu, More |
-| Controllers editor | `NavigationSplitView` swapped in when the Controllers tab is selected |
+| Controllers editor | Two-pane list and detail inside the Settings `TabView` |
 | Dial menu | Borderless `DialWindow` hosting SwiftUI `DialMenuView` |
 | About | Separate `NSWindow` hosting `AboutView` |
 

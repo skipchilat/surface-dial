@@ -89,7 +89,7 @@ The Controllers tab lists activated and inactivated controllers.
 - Reorder rows by dragging
 - Use **+** to add a built-in controller or a new shortcut controller
 - Use **−** to remove the selected controller
-- Open a row to inspect a built-in controller or edit a shortcut controller
+- Select a row to inspect a built-in controller or edit a shortcut controller in the detail pane
 
 Built-in controllers keep their names and icons. Shortcut controllers can be renamed, given an SF Symbol, and assigned key combinations.
 

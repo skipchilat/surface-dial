@@ -57,17 +57,14 @@ struct DialMenuView: View {
     
     var body: some View {
         ZStack {
-            VisualEffectView(material: .menu, blendingMode: .behindWindow)
-                .clipShape(Circle())
+            VisualEffectView(material: .menu, blendingMode: .behindWindow, masksToCircle: true)
                 .opacity(model.showDetails ? 1 : 0.35)
             
-            VisualEffectView(material: .hudWindow, blendingMode: .behindWindow)
-                .clipShape(Circle())
+            VisualEffectView(material: .hudWindow, blendingMode: .behindWindow, masksToCircle: true)
                 .padding(thickness.value * 0.15)
                 .opacity(model.showDetails ? 1 : 0.35)
             
-            VisualEffectView(material: .contentBackground, blendingMode: .behindWindow)
-                .clipShape(Circle())
+            VisualEffectView(material: .contentBackground, blendingMode: .behindWindow, masksToCircle: true)
                 .frame(width: Self.innerDiameter, height: Self.innerDiameter)
             
             iconRing
