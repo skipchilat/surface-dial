@@ -74,6 +74,14 @@
 		28EE29CB2BAB2234009005C3 /* SettingsAccess in Frameworks */ = {isa = PBXBuildFile; productRef = 28EE29CA2BAB2234009005C3 /* SettingsAccess */; };
 		28EE29CE2BAB2245009005C3 /* Defaults in Frameworks */ = {isa = PBXBuildFile; productRef = 28EE29CD2BAB2245009005C3 /* Defaults */; };
 		28EE29D12BAB2258009005C3 /* SFSafeSymbols in Frameworks */ = {isa = PBXBuildFile; productRef = 28EE29D02BAB2258009005C3 /* SFSafeSymbols */; };
+		A1B2C3D42C10000A00A1B2C3 /* DialWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1B2C3D42C10000200A1B2C3 /* DialWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A1B2C3D42C10000F00A1B2C3 /* DialWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42C10000E00A1B2C3 /* DialWidget.swift */; };
+		A1B2C3D42C10001100A1B2C3 /* DialStatusStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42C10001000A1B2C3 /* DialStatusStore.swift */; };
+		A1B2C3D42C10001200A1B2C3 /* DialStatusStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42C10001000A1B2C3 /* DialStatusStore.swift */; };
+		A1B2C3D42C10001400A1B2C3 /* DialBatteryMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42C10001300A1B2C3 /* DialBatteryMonitor.swift */; };
+		A1B2C3D42C10001600A1B2C3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42C10001500A1B2C3 /* Assets.xcassets */; };
+		A1B2C3D42C10001A00A1B2C3 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1B2C3D42C10001900A1B2C3 /* WidgetKit.framework */; };
+		A1B2C3D42C10001C00A1B2C3 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1B2C3D42C10001900A1B2C3 /* WidgetKit.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -137,6 +145,14 @@
 		28EE29B32BAB2156009005C3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		28EE29B62BAB2156009005C3 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		28EE29B82BAB2156009005C3 /* Dial.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Dial.entitlements; sourceTree = "<group>"; };
+		A1B2C3D42C10000200A1B2C3 /* DialWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DialWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D42C10000E00A1B2C3 /* DialWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialWidget.swift; sourceTree = "<group>"; };
+		A1B2C3D42C10001000A1B2C3 /* DialStatusStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialStatusStore.swift; sourceTree = "<group>"; };
+		A1B2C3D42C10001300A1B2C3 /* DialBatteryMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialBatteryMonitor.swift; sourceTree = "<group>"; };
+		A1B2C3D42C10001500A1B2C3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1B2C3D42C10001700A1B2C3 /* DialWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DialWidget.entitlements; sourceTree = "<group>"; };
+		A1B2C3D42C10001800A1B2C3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1B2C3D42C10001900A1B2C3 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		28EE29BF2BAB219E009005C3 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		28EE29C12BAB21AC009005C3 /* GeneralSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsView.swift; sourceTree = "<group>"; };
 		28EE29C32BAB21B5009005C3 /* ControllersSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllersSettingsView.swift; sourceTree = "<group>"; };
@@ -155,6 +171,15 @@
 				2821DA7D2BAF1AD20017B5DD /* LaunchAtLogin in Frameworks */,
 				28DC1B6B2BB8242500EBE057 /* ISSoundAdditions in Frameworks */,
 				28EE29CB2BAB2234009005C3 /* SettingsAccess in Frameworks */,
+				A1B2C3D42C10001C00A1B2C3 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D42C10000400A1B2C3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D42C10001A00A1B2C3 /* WidgetKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -214,6 +239,7 @@
 			children = (
 				2887D7752BABFD2200D733FC /* Hardware.swift */,
 				2887D77C2BABFE8900D733FC /* SurfaceDial.swift */,
+				A1B2C3D42C10001300A1B2C3 /* DialBatteryMonitor.swift */,
 			);
 			path = Device;
 			sourceTree = "<group>";
@@ -230,6 +256,7 @@
 				28DC1B632BB8082100EBE057 /* EventMonitor.swift */,
 				28F1A1032C00000100A1B2C3 /* UpdateChecker.swift */,
 				28F1A1052C00000100A1B2C3 /* ConfigurationArchive.swift */,
+				A1B2C3D42C10001000A1B2C3 /* DialStatusStore.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -280,6 +307,17 @@
 			path = Shortcuts;
 			sourceTree = "<group>";
 		};
+		A1B2C3D42C10000D00A1B2C3 /* DialWidget */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D42C10000E00A1B2C3 /* DialWidget.swift */,
+				A1B2C3D42C10001500A1B2C3 /* Assets.xcassets */,
+				A1B2C3D42C10001700A1B2C3 /* DialWidget.entitlements */,
+				A1B2C3D42C10001800A1B2C3 /* Info.plist */,
+			);
+			path = DialWidget;
+			sourceTree = "<group>";
+		};
 		28E71A342BAFCE4200722045 /* View Auxiliaries */ = {
 			isa = PBXGroup;
 			children = (
@@ -309,6 +347,7 @@
 			isa = PBXGroup;
 			children = (
 				28EE29AE2BAB2155009005C3 /* Dial */,
+				A1B2C3D42C10000D00A1B2C3 /* DialWidget */,
 				28EE29AD2BAB2155009005C3 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -317,6 +356,7 @@
 			isa = PBXGroup;
 			children = (
 				28EE29AC2BAB2155009005C3 /* Dial.app */,
+				A1B2C3D42C10000200A1B2C3 /* DialWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -378,10 +418,12 @@
 				28EE29A82BAB2155009005C3 /* Sources */,
 				28EE29A92BAB2155009005C3 /* Frameworks */,
 				28EE29AA2BAB2155009005C3 /* Resources */,
+				A1B2C3D42C10000900A1B2C3 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A1B2C3D42C10000B00A1B2C3 /* PBXTargetDependency */,
 			);
 			name = Dial;
 			packageProductDependencies = (
@@ -396,7 +438,48 @@
 			productReference = 28EE29AC2BAB2155009005C3 /* Dial.app */;
 			productType = "com.apple.product-type.application";
 		};
+		A1B2C3D42C10000100A1B2C3 /* DialWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B2C3D42C10000800A1B2C3 /* Build configuration list for PBXNativeTarget "DialWidget" */;
+			buildPhases = (
+				A1B2C3D42C10000300A1B2C3 /* Sources */,
+				A1B2C3D42C10000400A1B2C3 /* Frameworks */,
+				A1B2C3D42C10000500A1B2C3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DialWidget;
+			productName = DialWidget;
+			productReference = A1B2C3D42C10000200A1B2C3 /* DialWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
+
+/* Begin PBXContainerItemProxy section */
+		A1B2C3D42C10000C00A1B2C3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 28EE29A42BAB2155009005C3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1B2C3D42C10000100A1B2C3;
+			remoteInfo = DialWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A1B2C3D42C10000900A1B2C3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A1B2C3D42C10000A00A1B2C3 /* DialWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXProject section */
 		28EE29A42BAB2155009005C3 /* Project object */ = {
@@ -407,6 +490,9 @@
 				LastUpgradeCheck = 1530;
 				TargetAttributes = {
 					28EE29AB2BAB2155009005C3 = {
+						CreatedOnToolsVersion = 15.3;
+					};
+					A1B2C3D42C10000100A1B2C3 = {
 						CreatedOnToolsVersion = 15.3;
 					};
 				};
@@ -434,6 +520,7 @@
 			projectRoot = "";
 			targets = (
 				28EE29AB2BAB2155009005C3 /* Dial */,
+				A1B2C3D42C10000100A1B2C3 /* DialWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -446,6 +533,14 @@
 				28EE29B72BAB2156009005C3 /* Preview Assets.xcassets in Resources */,
 				28EE29B42BAB2156009005C3 /* Assets.xcassets in Resources */,
 				2806E9C92BAC6A6600CD2AE2 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D42C10000500A1B2C3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D42C10001600A1B2C3 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -514,10 +609,29 @@
 				2887D7792BABFD4E00D733FC /* SymbolRepresentable.swift in Sources */,
 				2806E9C72BAC5EFD00CD2AE2 /* MissionController.swift in Sources */,
 				28EE29B02BAB2155009005C3 /* DialApp.swift in Sources */,
+				A1B2C3D42C10001100A1B2C3 /* DialStatusStore.swift in Sources */,
+				A1B2C3D42C10001400A1B2C3 /* DialBatteryMonitor.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D42C10000300A1B2C3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D42C10000F00A1B2C3 /* DialWidget.swift in Sources */,
+				A1B2C3D42C10001200A1B2C3 /* DialStatusStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A1B2C3D42C10000B00A1B2C3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1B2C3D42C10000100A1B2C3 /* DialWidget */;
+			targetProxy = A1B2C3D42C10000C00A1B2C3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		28EE29B92BAB2156009005C3 /* Debug */ = {
@@ -665,6 +779,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Dial;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Dial reads the Surface Dial battery level over Bluetooth.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright \U0003© 2024 Dial";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -704,6 +819,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Dial;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Dial reads the Surface Dial battery level over Bluetooth.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright \U0003© 2024 Dial";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -717,6 +833,66 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/Dial/Dial-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A1B2C3D42C10000600A1B2C3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = DialWidget/DialWidget.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7XRF3J9RS4;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DialWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Surface Dial";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2024 Dial";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = studio.nnn.Dial.DialWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A1B2C3D42C10000700A1B2C3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = DialWidget/DialWidget.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7XRF3J9RS4;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DialWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Surface Dial";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2024 Dial";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = studio.nnn.Dial.DialWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
@@ -738,6 +914,15 @@
 			buildConfigurations = (
 				28EE29BC2BAB2156009005C3 /* Debug */,
 				28EE29BD2BAB2156009005C3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1B2C3D42C10000800A1B2C3 /* Build configuration list for PBXNativeTarget "DialWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D42C10000600A1B2C3 /* Debug */,
+				A1B2C3D42C10000700A1B2C3 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

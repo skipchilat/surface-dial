@@ -34,20 +34,29 @@ private final class CircularVisualEffectView: NSVisualEffectView {
         updateCircleMask()
     }
     
+    override func viewDidChangeBackingProperties() {
+        super.viewDidChangeBackingProperties()
+        updateCircleMask()
+    }
+    
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        updateCircleMask()
+    }
+    
     func updateCircleMask() {
+        // A layer mask makes NSVisualEffectView edges jagged. maskImage keeps the alpha antialiased.
+        layer?.mask = nil
         maskImage = Self.circleMask(size: bounds.size)
     }
     
     private static func circleMask(size: NSSize) -> NSImage? {
         guard size.width > 0, size.height > 0 else { return nil }
         
-        let image = NSImage(size: size)
-        image.lockFocus()
-        NSGraphicsContext.current?.shouldAntialias = true
-        NSGraphicsContext.current?.imageInterpolation = .high
-        NSColor.black.setFill()
-        NSBezierPath(ovalIn: NSRect(origin: .zero, size: size).insetBy(dx: 0.5, dy: 0.5)).fill()
-        image.unlockFocus()
-        return image
+        return NSImage(size: size, flipped: false) { rect in
+            NSColor.black.setFill()
+            NSBezierPath(ovalIn: rect).fill()
+            return true
+        }
     }
 }

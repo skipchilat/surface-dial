@@ -115,7 +115,11 @@ The first network build needs access to GitHub.
 
 Launch `Dial.app`. The process is a menu bar agent (`LSUIElement`). Grant Accessibility, then pair the Surface Dial.
 
-Hardened Runtime is enabled. App Sandbox is off. Entitlements request Bluetooth and read-only access to user-selected files.
+Hardened Runtime is enabled. App Sandbox is off. Entitlements request Bluetooth, the `group.studio.nnn.Dial` app group, and read-only access to user-selected files. The Dial widget extension is sandboxed and uses the same app group.
+
+A signed build is required for the app group, and therefore for the widget to show live status. An unsigned Debug build can still compile the app and the widget.
+
+Battery reads also need Bluetooth permission for Dial. If macOS denies that permission, grant it in **System Settings → Privacy & Security → Bluetooth**.
 
 ## Build settings of note
 
@@ -125,6 +129,8 @@ Hardened Runtime is enabled. App Sandbox is off. Entitlements request Bluetooth 
 | Swift language mode | 5.0 |
 | Bridging header | `Dial/Dial-Bridging-Header.h` |
 | Other linker flags | `-lhidapi` |
+| Widget bundle identifier | `studio.nnn.Dial.DialWidget` |
+| App group | `group.studio.nnn.Dial` |
 | Marketing version | 1.0 |
 | Current project version | 1 |
 

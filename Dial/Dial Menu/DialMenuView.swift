@@ -24,6 +24,7 @@ final class DialMenuModel {
 
 struct DialMenuView: View {
     static let innerDiameter: CGFloat = 220
+    static let shadowPadding: CGFloat = 24
     
     var model: DialMenuModel
     var isPreview: Bool = false
@@ -75,6 +76,7 @@ struct DialMenuView: View {
         .frame(width: outerDiameter, height: outerDiameter)
         .shadow(radius: isPreview ? 6 : 10)
         .scaleEffect(isPreview ? 1 : (model.isPressed ? 0.9 : 1))
+        .padding(Self.shadowPadding)
         .animation(isPreview ? nil : .easeInOut(duration: 0.1), value: model.isPressed)
         .animation(isPreview ? nil : animation.value, value: currentControllerID)
         .animation(isPreview ? nil : animation.value, value: model.radiansOffset)

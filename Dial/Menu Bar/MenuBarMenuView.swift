@@ -13,6 +13,7 @@ import LaunchAtLogin
 struct MenuBarMenuView: View {
     @State var isConnected: Bool = false
     @State var serial: String? = nil
+    @State var batteryPercent: Int? = nil
     
     @Default(.activatedControllerIDs) var activatedControllerIDs
     @Default(.currentControllerID) var currentControllerID
@@ -33,8 +34,13 @@ struct MenuBarMenuView: View {
         Button {
             // Nothing to do
         } label: {
-            Text("Surface Dial")
-            Image(systemSymbol: .hockeyPuck)
+            Text(statusTitle)
+            dialMenuImage
+                .renderingMode(.original)
+                .resizable()
+                .interpolation(.high)
+                .scaledToFit()
+                .frame(width: 22, height: 16)
         }
         .disabled(true)
         .badge(Text(serial ?? ""))
@@ -147,9 +153,38 @@ struct MenuBarMenuView: View {
                         serial = string
                     case .disconnected:
                         serial = nil
+                        batteryPercent = nil
                     }
                 }
             }
         }
+        .task {
+            for await _ in observationTrackingStream({ DialBatteryMonitor.shared.batteryPercent }) {
+                DispatchQueue.main.async {
+                    batteryPercent = DialBatteryMonitor.shared.batteryPercent
+                }
+            }
+        }
+    }
+    
+    private var statusTitle: String {
+        if let batteryPercent {
+            "Surface Dial  \(batteryPercent)%"
+        } else {
+            "Surface Dial"
+        }
+    }
+    
+    private var dialMenuImage: Image {
+        guard
+            let source = NSImage(named: "DialMenuIcon"),
+            let image = source.copy() as? NSImage
+        else {
+            return Image("DialMenuIcon")
+        }
+        
+        image.isTemplate = false
+        image.size = NSSize(width: 22, height: 16)
+        return Image(nsImage: image)
     }
 }

@@ -52,6 +52,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         print("!!! Force loaded \(dial) !!!")
         
         _ = MenuBarVisibility.shared
+        DialBatteryMonitor.shared.start()
         PermissionsManager.requestAccess()
         
         if Defaults[.automaticallyChecksForUpdates] {

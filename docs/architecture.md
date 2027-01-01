@@ -31,6 +31,8 @@ HID reads run on a background thread. Button and rotation callbacks are dispatch
 
 `Hardware` talks to vendor `0x045E`, product `0x091B`.
 
+Battery is not part of the HID reports. After HID connects, `DialBatteryMonitor` reads the Bluetooth Battery Service (`0x180F` / `0x2A19`) from the already paired peripheral, then closes that GATT session. The latest connection and battery values are written to the `group.studio.nnn.Dial` app group for the widget.
+
 Connection loop:
 
 1. `hid_open` the dial
@@ -91,6 +93,8 @@ Accessibility trust is required for those events to reach other apps.
 | Surface | Implementation |
 |---|---|
 | Menu bar extra | `MenuBarExtra` plus `MenuBarExtraAccess` for a custom icon view |
+| Menu status | Dial image, serial number, and battery percentage |
+| Widget | `DialWidget` shows the dial image, connection state, and battery |
 | Settings | SwiftUI `Settings` scene with General, Controllers, Dial Menu, More |
 | Controllers editor | Two-pane list and detail inside the Settings `TabView` |
 | Dial menu | Borderless `DialWindow` hosting SwiftUI `DialMenuView` |
@@ -107,9 +111,9 @@ Settings persistence uses the Defaults package. Keys include haptics, sensitivit
 ```text
 Dial/
   DialApp.swift, AppDelegate.swift
-  Device/            Hardware, SurfaceDial
+  Device/            Hardware, SurfaceDial, DialBatteryMonitor
   Controllers/       protocol, Main, builtins, Shortcuts
-  Utilities/         Input, permissions, event monitor, shortcuts
+  Utilities/         Input, permissions, event monitor, shortcuts, DialStatusStore
   Settings/          settings window and controller editors
   Menu Bar/          extra icon and menu
   Dial Menu/         DialWindow, DialMenuView, Segment shape
@@ -117,6 +121,7 @@ Dial/
   Extensions/        Defaults, symbols, strings
   Tips/              Bluetooth connection tip
   Localizable.xcstrings
+DialWidget/          WidgetKit extension
 lib/hidapi/          submodule
 build_hidapi.sh
 Dial.xcodeproj

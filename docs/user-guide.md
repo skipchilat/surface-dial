@@ -26,7 +26,7 @@ After a failed connection or a disconnect, Dial waits 1 second before trying aga
 
 Click the menu bar icon to open the menu.
 
-- Connection status and the dial serial number, when connected
+- Connection status, the dial image, the serial number, and the battery percentage when connected
 - The list of activated controllers
 - Quick settings for haptics, sensitivity, and direction
 - **Starts with macOS**
@@ -37,6 +37,10 @@ Click the menu bar icon to open the menu.
 Option-number shortcuts in the menu select a controller by list position when that shortcut can be formed from the index.
 
 The menu bar icon shows a puck symbol. When connected, it also shows the current controller’s SF Symbol.
+
+Dial also includes a **Surface Dial** widget. Add it from the desktop or Notification Center widget gallery. The widget shows the dial image, connection state, and battery percentage. It reads the last status saved by the Dial app.
+
+macOS still draws the generic Bluetooth icon for the Surface Dial in **System Settings → Bluetooth** and in the system Batteries widget. Dial cannot replace those system icons.
 
 ## Dial gestures
 
@@ -122,11 +126,11 @@ Import asks for confirmation before replacing the current data.
 
 Dial runs unsandboxed. It needs:
 
-- Bluetooth, declared in entitlements
+- Bluetooth, declared in entitlements, including battery reads. Allow Dial in **System Settings → Privacy & Security → Bluetooth** if macOS asks.
 - Accessibility, requested at launch
 - HID access to the Surface Dial through `hidapi`
 
-If Accessibility was granted to an older build, macOS may require removing Dial from the Accessibility list and granting it again.
+If Accessibility was granted to an older build, macOS may require removing Dial from the Accessibility list and granting it again. If Bluetooth access is denied, the menu and widget can still show the connection, but the battery percentage stays unavailable.
 
 ## Localization
 

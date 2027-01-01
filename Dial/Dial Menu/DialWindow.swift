@@ -27,10 +27,8 @@ final class DialWindow: NSWindow {
         backing backingStoreType: NSWindow.BackingStoreType,
         defer flag: Bool
     ) {
-        let size = NSSize(
-            width: DialMenuView.innerDiameter + Defaults[.dialMenuThickness].value * 2,
-            height: DialMenuView.innerDiameter + Defaults[.dialMenuThickness].value * 2
-        )
+        let side = DialMenuView.innerDiameter + Defaults[.dialMenuThickness].value * 2 + DialMenuView.shadowPadding * 2
+        let size = NSSize(width: side, height: side)
         super.init(
             contentRect: NSRect(origin: .zero, size: size),
             styleMask: style,
@@ -99,14 +97,15 @@ final class DialWindow: NSWindow {
             y: proposedCenter.y - frameSize.height / 2
         )
         
-        origin.x = min(max(origin.x, screenFrame.minX), screenFrame.maxX - frameSize.width)
-        origin.y = min(max(origin.y, screenFrame.minY), screenFrame.maxY - frameSize.height)
+        let pad = DialMenuView.shadowPadding
+        origin.x = min(max(origin.x, screenFrame.minX - pad), screenFrame.maxX - frameSize.width + pad)
+        origin.y = min(max(origin.y, screenFrame.minY - pad), screenFrame.maxY - frameSize.height + pad)
         
         let reached = (
-            minX: origin.x <= screenFrame.minX + 0.5,
-            minY: origin.y <= screenFrame.minY + 0.5,
-            maxX: origin.x + frameSize.width >= screenFrame.maxX - 0.5,
-            maxY: origin.y + frameSize.height >= screenFrame.maxY - 0.5
+            minX: origin.x + pad <= screenFrame.minX + 0.5,
+            minY: origin.y + pad <= screenFrame.minY + 0.5,
+            maxX: origin.x + frameSize.width - pad >= screenFrame.maxX - 0.5,
+            maxY: origin.y + frameSize.height - pad >= screenFrame.maxY - 0.5
         )
         
         let offset = (Self.innerDiameter / 2) / sqrt(2)
@@ -156,7 +155,8 @@ final class DialWindow: NSWindow {
     }
     
     private func refreshSize() {
-        let size = NSSize(width: outerDiameter, height: outerDiameter)
+        let side = outerDiameter + DialMenuView.shadowPadding * 2
+        let size = NSSize(width: side, height: side)
         setContentSize(size)
         contentView?.frame = NSRect(origin: .zero, size: size)
     }
