@@ -1,6 +1,6 @@
 # Controllers
 
-A controller receives dial events and performs an action. Dial ships four built-in controllers and supports custom shortcut controllers.
+A controller receives dial events and performs an action. Dial ships built-in controllers and supports custom shortcut controllers.
 
 Built-in controllers cannot be renamed or reconfigured. Their detail pane shows a description of the intended actions.
 
@@ -46,12 +46,70 @@ Rotation type: continuous. Haptics: off.
 
 | Gesture | Action |
 |---|---|
+| Rotate clockwise | Screen brightness up |
+| Rotate counterclockwise | Screen brightness down |
+| Press and rotate clockwise | Screen brightness up in smaller steps (`⇧⌥` + brightness key) |
+| Press and rotate counterclockwise | Screen brightness down in smaller steps (`⇧⌥` + brightness key) |
+
+## Keyboard Backlight
+
+Rotation type: continuous. Haptics: off.
+
+| Gesture | Action |
+|---|---|
 | Rotate clockwise | Keyboard backlight up |
 | Rotate counterclockwise | Keyboard backlight down |
 | Click | Toggle keyboard backlight |
 | Double-click | Toggle keyboard backlight (same handler as click) |
-| Press and rotate clockwise | Screen brightness up (`⇧⌥` + brightness key) |
-| Press and rotate counterclockwise | Screen brightness down (`⇧⌥` + brightness key) |
+| Press and rotate | Same as rotate |
+
+## Volume
+
+Rotation type: continuous. Haptics: off.
+
+| Gesture | Action |
+|---|---|
+| Rotate clockwise | Volume up |
+| Rotate counterclockwise | Volume down |
+| Click | Mute |
+| Press and rotate clockwise | Volume up in smaller steps (`⇧⌥` + volume key) |
+| Press and rotate counterclockwise | Volume down in smaller steps (`⇧⌥` + volume key) |
+
+## Zoom
+
+Rotation type: continuous. Haptics: off.
+
+| Gesture | Action |
+|---|---|
+| Rotate clockwise | Zoom in (`⌘=`) |
+| Rotate counterclockwise | Zoom out (`⌘-`) |
+| Click | Reset zoom (`⌘0`) |
+| Press and rotate | Same as rotate |
+
+Zoom uses the frontmost app’s standard shortcuts.
+
+## Tabs
+
+Rotation type: stepping. Haptics: on.
+
+| Gesture | Action |
+|---|---|
+| Rotate clockwise | Next tab (`⌃⇥`) |
+| Rotate counterclockwise | Previous tab (`⌃⇧⇥`) |
+| Press and rotate | Same as rotate |
+
+## Desktops
+
+Rotation type: stepping. Haptics: on.
+
+| Gesture | Action |
+|---|---|
+| Rotate clockwise | Move right a space (`⌃→`) |
+| Rotate counterclockwise | Move left a space (`⌃←`) |
+| Click | Mission Control (`⌃↑`) |
+| Press and rotate | Same as rotate |
+
+Spaces switching needs the Mission Control keyboard shortcuts for Move left a space and Move right a space.
 
 ## Mission
 
@@ -89,7 +147,7 @@ If the controller’s rotation type is stepping and haptics are on, Dial buzzes 
 
 ## Main controller
 
-Main is an internal agent. The default activated list contains Scroll, Playback, Brightness, and Mission.
+Main is an internal agent. The default activated list contains Scroll, Playback, Brightness, and Mission. Keyboard Backlight, Volume, Zoom, Tabs, and Desktops are available from the Controllers add menu and start inactivated.
 
 - Press starts a delayed switch into agent mode
 - While agent mode is active, rotation cycles activated controllers

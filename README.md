@@ -60,6 +60,11 @@ The Xcode project currently signs with team `7XRF3J9RS4`. Set the team to your A
   - [x] Playback
   - [x] Mission
   - [x] Brightness
+  - [x] Keyboard Backlight
+  - [x] Volume
+  - [x] Zoom
+  - [x] Tabs
+  - [x] Desktops
 - [x] Custom shortcut controllers
   - [x] Data storage
   - [x] Preference UI

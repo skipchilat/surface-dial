@@ -128,7 +128,7 @@ struct ControllersSettingsView: View {
                             Text(id.controller.name ?? controllerNamePlaceholder)
                             id.controller.symbol.image
                         }
-                        .disabled(activated.contains(id.linkage))
+                        .disabled(activated.contains(id.linkage) || inactivated.contains(id.linkage))
                     }
                 } label: {
                     Text("Builtin")

@@ -18,28 +18,21 @@ class BrightnessController: BuiltinController {
     
     var controllerDescription: ControllerDescription = .init(
         abstraction: .init(localized: .init("Controllers/Builtin/Brightness: Abstraction", defaultValue: """
-You can control screen brightness and keyboard backlighting through this controller.
+You can control screen brightness through this controller.
 """)),
         
         rotateClockwisely: .init(localized: .init("Controllers/Builtin/Brightness: Rotate Clockwisely", defaultValue: """
-Keyboard backlighting up.
+Screen brightness up.
 """)),
         rotateCounterclockwisely: .init(localized: .init("Controllers/Builtin/Brightness: Rotate Counterclockwisely", defaultValue: """
-Keyboard backlighting down.
-""")),
-        
-        press: .init(localized: .init("Controllers/Builtin/Brightness: Press", defaultValue: """
-Toggle keyboard backlighting.
-""")),
-        doublePress: .init(localized: .init("Controllers/Builtin/Brightness: Double Press", defaultValue: """
-Toggle keyboard backlighting.
+Screen brightness down.
 """)),
         
         pressAndRotateClockwisely: .init(localized: .init("Controllers/Builtin/Brightness: Press and Rotate Clockwisely", defaultValue: """
-Screen brightness up.
+Screen brightness up in smaller steps.
 """)),
         pressAndRotateCounterclockwisely: .init(localized: .init("Controllers/Builtin/Brightness: Press and Rotate Counterclockwisely", defaultValue: """
-Screen brightness down.
+Screen brightness down in smaller steps.
 """))
     )
     
@@ -47,7 +40,7 @@ Screen brightness down.
     var rotationType: Rotation.RawType = .continuous
     
     func onClick(isDoubleClick: Bool, interval: TimeInterval?, _ callback: SurfaceDial.Callback) {
-        Input.postAuxKeys([Input.keyIlluminationToggle])
+        
     }
     
     func onRotation(
@@ -57,31 +50,11 @@ Screen brightness down.
     ) {
         switch rotation {
         case .continuous(let direction):
-            var modifiers: NSEvent.ModifierFlags
-            var action: [Hardware.ButtonState: [Direction: (aux: [Int32], normal: Set<Input>)]] = [:]
-            
-            switch buttonState {
-            case .pressed:
-                modifiers = [.shift, .option]
-                action[.pressed] = [
-                    .clockwise: (aux: [Input.keyBrightnessUp], normal: []),
-                    .counterclockwise: (aux: [Input.keyBrightnessDown], normal: [])
-                ]
-                break
-            case .released:
-                modifiers = []
-                action[.released] = [
-                    .clockwise: (aux: [Input.keyIlluminationUp], normal: []),
-                    .counterclockwise: (aux: [Input.keyIlluminationDown], normal: [])
-                ]
-                break
-            }
-            
-            Input.postAuxKeys(action[buttonState]![direction]!.aux, modifiers: modifiers)
-            Input.postKeys(action[buttonState]![direction]!.normal, modifiers: modifiers)
+            let modifiers: NSEvent.ModifierFlags = buttonState == .pressed ? [.shift, .option] : []
+            let key = direction == .clockwise ? Input.keyBrightnessUp : Input.keyBrightnessDown
+            Input.postAuxKeys([key], modifiers: modifiers)
         default:
             break
         }
     }
 }
-

@@ -17,7 +17,7 @@ Surface Dial (Bluetooth HID)
    SurfaceDial       click / double-click / hold / rotation staging
         │
         ├── MainController     press-and-hold agent, controller cycling, dial menu
-        └── current Controller Scroll, Playback, Brightness, Mission, or Shortcuts
+        └── current Controller Scroll, Playback, Brightness, Mission, Keyboard Backlight, Volume, Zoom, Tabs, Desktops, or Shortcuts
                 │
                 ▼
            Input / CGEvent     keys, media keys, mouse, scroll
@@ -75,7 +75,7 @@ The current controller is Main while Main is agent; otherwise it is `Defaults.cu
 
 Built-in controllers are singletons. Shortcut controllers are constructed from stored settings when an ID is resolved.
 
-Default activated IDs: Scroll, Playback, Brightness, Mission. Maximum list size used for wrap-around cycling: 10.
+Default activated IDs: Scroll, Playback, Brightness, Mission. Keyboard Backlight, Volume, Zoom, Tabs, and Desktops are also built in and start inactivated. Maximum list size used for wrap-around cycling: 10.
 
 ## Input posting
 

@@ -99,7 +99,7 @@ Built-in controllers keep their names and icons. Shortcut controllers can be ren
 
 New controllers are added to the inactivated list. Activate them before the dial can use them.
 
-Default activated controllers: Scroll, Playback, Brightness, Mission.
+Default activated controllers: Scroll, Playback, Brightness, Mission. Keyboard Backlight, Volume, Zoom, Tabs, and Desktops can be added from the Builtin menu and start inactivated.
 
 ### Dial Menu
 

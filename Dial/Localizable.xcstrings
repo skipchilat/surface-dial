@@ -292,52 +292,52 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "You can control screen brightness and keyboard backlighting through this controller."
+            "value" : "You can control screen brightness through this controller."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "通过此控制器，你可以控制屏幕亮度和键盘背光。"
-          }
-        }
-      }
-    },
-    "Controllers/Builtin/Brightness: Double Press" : {
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Toggle keyboard backlighting."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "开关键盘背光。"
-          }
-        }
-      }
-    },
-    "Controllers/Builtin/Brightness: Press" : {
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Toggle keyboard backlighting."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "开关键盘背光。"
+            "value" : "通过此控制器，你可以控制屏幕亮度。"
           }
         }
       }
     },
     "Controllers/Builtin/Brightness: Press and Rotate Clockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Screen brightness up in smaller steps."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以更小的幅度增加屏幕亮度。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Brightness: Press and Rotate Counterclockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Screen brightness down in smaller steps."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以更小的幅度降低屏幕亮度。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Brightness: Rotate Clockwisely" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
@@ -354,7 +354,7 @@
         }
       }
     },
-    "Controllers/Builtin/Brightness: Press and Rotate Counterclockwisely" : {
+    "Controllers/Builtin/Brightness: Rotate Counterclockwisely" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
@@ -371,7 +371,177 @@
         }
       }
     },
-    "Controllers/Builtin/Brightness: Rotate Clockwisely" : {
+    "Controllers/Builtin/Desktops: Abstraction" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You can switch Spaces through this controller."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过此控制器，你可以切换桌面空间。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Desktops: Press" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Open Mission Control with Control-Up Arrow."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Control-上箭头打开调度中心。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Desktops: Press and Rotate Clockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Move right a space with Control-Right Arrow."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Control-右箭头移到右侧空间。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Desktops: Press and Rotate Counterclockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Move left a space with Control-Left Arrow."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Control-左箭头移到左侧空间。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Desktops: Rotate Clockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Move right a space with Control-Right Arrow."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Control-右箭头移到右侧空间。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Desktops: Rotate Counterclockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Move left a space with Control-Left Arrow."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Control-左箭头移到左侧空间。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Desktops: Warning" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Turn on Mission Control shortcuts for Move left a space and Move right a space."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请打开调度中心中“左移一个空间”和“右移一个空间”的快捷键。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/KeyboardBacklight: Abstraction" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You can control keyboard backlighting through this controller."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过此控制器，你可以控制键盘背光。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/KeyboardBacklight: Double Press" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Toggle keyboard backlighting."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开关键盘背光。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/KeyboardBacklight: Press" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Toggle keyboard backlighting."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开关键盘背光。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/KeyboardBacklight: Press and Rotate Clockwisely" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
@@ -388,7 +558,41 @@
         }
       }
     },
-    "Controllers/Builtin/Brightness: Rotate Counterclockwisely" : {
+    "Controllers/Builtin/KeyboardBacklight: Press and Rotate Counterclockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Keyboard backlighting down."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "降低键盘背光亮度。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/KeyboardBacklight: Rotate Clockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Keyboard backlighting up."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "增加键盘背光亮度。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/KeyboardBacklight: Rotate Counterclockwisely" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
@@ -575,6 +779,295 @@
         }
       }
     },
+    "Controllers/Builtin/Tabs: Abstraction" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You can switch tabs in the frontmost app through this controller."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过此控制器，你可以切换最前面应用的标签页。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Tabs: Press and Rotate Clockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Next tab with Control-Tab."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Control-Tab 切换到下一个标签页。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Tabs: Press and Rotate Counterclockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Previous tab with Control-Shift-Tab."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Control-Shift-Tab 切换到上一个标签页。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Tabs: Rotate Clockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Next tab with Control-Tab."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Control-Tab 切换到下一个标签页。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Tabs: Rotate Counterclockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Previous tab with Control-Shift-Tab."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Control-Shift-Tab 切换到上一个标签页。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Volume: Abstraction" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You can control system volume through this controller."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过此控制器，你可以控制系统音量。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Volume: Press" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Toggle system mute."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切换系统静音状态。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Volume: Press and Rotate Clockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "System volume up in smaller steps."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以更小的幅度增加系统音量。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Volume: Press and Rotate Counterclockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "System volume down in smaller steps."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以更小的幅度降低系统音量。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Volume: Rotate Clockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "System volume up."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "增加系统音量。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Volume: Rotate Counterclockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "System volume down."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "降低系统音量。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Zoom: Abstraction" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You can zoom the frontmost app through this controller."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过此控制器，你可以缩放最前面的应用。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Zoom: Press" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Reset zoom with Command-0."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Command-0 重置缩放。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Zoom: Press and Rotate Clockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Zoom in with Command-Equals."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Command-等号放大。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Zoom: Press and Rotate Counterclockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Zoom out with Command-Minus."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Command-减号缩小。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Zoom: Rotate Clockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Zoom in with Command-Equals."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Command-等号放大。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Zoom: Rotate Counterclockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Zoom out with Command-Minus."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Command-减号缩小。"
+          }
+        }
+      }
+    },
     "Controllers/Default/Brigshtnes: Name" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
@@ -588,6 +1081,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "亮度"
+          }
+        }
+      }
+    },
+    "Controllers/Default/Desktops: Name" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Desktops"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "桌面"
+          }
+        }
+      }
+    },
+    "Controllers/Default/KeyboardBacklight: Name" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Keyboard Backlight"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "键盘背光"
           }
         }
       }
@@ -650,6 +1177,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "滚动"
+          }
+        }
+      }
+    },
+    "Controllers/Default/Tabs: Name" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Tabs"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "标签页"
+          }
+        }
+      }
+    },
+    "Controllers/Default/Volume: Name" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Volume"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音量"
+          }
+        }
+      }
+    },
+    "Controllers/Default/Zoom: Name" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Zoom"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "缩放"
           }
         }
       }

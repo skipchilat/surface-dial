@@ -7,7 +7,7 @@ The root README still describes Dial as a work in progress. This page records th
 - HID connection to a Surface Dial, including serial number and reconnect loop
 - Rotation, press, release, click, and double-click staging
 - Global sensitivity, direction, and haptics
-- Built-in Scroll, Playback, Brightness, and Mission controllers
+- Built-in Scroll, Playback, Brightness, Mission, Keyboard Backlight, Volume, Zoom, Tabs, and Desktops controllers
 - Custom shortcut controllers with name, icon, rotation type, direction flags, and recorded keys
 - Menu bar extra, controller list, and quick settings
 - Menu bar status with the dial image and battery percentage
