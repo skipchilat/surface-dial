@@ -41,6 +41,9 @@ final class MenuBarVisibility: ObservableObject {
         let autoHidden = Defaults[.menuBarItemAutoHidden]
         let connected = dial.hardware.connectionStatus.isConnected
         isInserted = enabled && !(autoHidden && !connected)
+        if isInserted {
+            MenuBarIconInstaller.install()
+        }
     }
 }
 
@@ -49,11 +52,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.setActivationPolicy(.accessory)
         
         // Force load dial instance
-        print("!!! Force loaded \(dial) !!!")
-        
+        _ = dial
         _ = MenuBarVisibility.shared
         DialBatteryMonitor.shared.start()
         PermissionsManager.requestAccess()
+        MenuBarIconInstaller.install()
         
         if Defaults[.automaticallyChecksForUpdates] {
             UpdateChecker.check(presentResult: false)

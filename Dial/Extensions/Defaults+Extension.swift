@@ -23,8 +23,6 @@ extension Defaults.Keys {
     
     static let activatedControllerIDs: Key<[ControllerID]> = {
         Task { @MainActor in
-            notifyTaskStart("validate controller indexes")
-            
             for await controllers in Defaults.updates(.activatedControllerIDs) {
                 if controllers.isEmpty {
                     // No controller is activated

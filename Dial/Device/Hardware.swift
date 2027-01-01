@@ -28,7 +28,6 @@ protocol InputHandler {
     static let productId: UInt16 = 0x091B
     
     var connectionStatus: ConnectionStatus = .disconnected
-    var buttonState: ButtonState = .released
     var lastButtonState: ButtonState = .released
     var inputHandler: InputHandler?
     
@@ -117,9 +116,7 @@ extension Hardware {
         dev = hid_open(Hardware.vendorId, Hardware.productId, nil)
         
         if isConnected {
-            print("Connected to device \(serialNumber)!")
-            
-            connectionStatus = .connected(serialNumber)
+            publishConnectionStatus(.connected(serialNumber))
             buzz(3)
             initSensitivity(autoTriggers: Defaults.currentController?.autoTriggers ?? false)
         }
@@ -129,13 +126,21 @@ extension Hardware {
     
     private func disconnect() {
         if let dev = self.dev {
-            print("Device disconnected.")
-            
             hid_close(dev)
             
             self.dev = nil
-            connectionStatus = .disconnected
+            publishConnectionStatus(.disconnected)
             initSensitivity(autoTriggers: false)
+        }
+    }
+    
+    private func publishConnectionStatus(_ status: ConnectionStatus) {
+        if Thread.isMainThread {
+            connectionStatus = status
+        } else {
+            DispatchQueue.main.async {
+                self.connectionStatus = status
+            }
         }
     }
     
@@ -198,10 +203,6 @@ extension Hardware {
                 }
             }
             
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.01) { // Hack
-                self.buttonState = buttonState
-            }
-            
             return .dial(buttonState, direction?.multiply(Defaults[.globalDirection]))
         default:
             return .unknown
@@ -254,11 +255,7 @@ extension Hardware {
     private func threadProc(_ arg: NSObject) {
         while isRunning {
             if !isConnected {
-                print("Connecting to device...")
-                
-                if !connect() {
-                    print("Connection failed.")
-                }
+                connect()
             }
             
             while isConnected && isRunning {
@@ -290,7 +287,6 @@ extension Hardware {
                 break
             }
             
-            print("Waiting for 1 second before next try.")
             let _ = semaphore.wait(timeout: .now().advanced(by: .seconds(1)))
         }
         

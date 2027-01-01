@@ -36,7 +36,7 @@ Click the menu bar icon to open the menu.
 
 Option-number shortcuts in the menu select a controller by list position when that shortcut can be formed from the index.
 
-The menu bar icon shows a puck symbol. When connected, it also shows the current controller’s SF Symbol.
+The menu bar icon shows the Surface Dial image. When connected, it also shows the current controller’s SF Symbol.
 
 Dial also includes a **Surface Dial** widget. Add it from the desktop or Notification Center widget gallery. The widget shows the dial image, connection state, and battery percentage. It reads the last status saved by the Dial app.
 
