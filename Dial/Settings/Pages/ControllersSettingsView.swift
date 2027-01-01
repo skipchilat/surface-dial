@@ -22,14 +22,24 @@ struct ControllersSettingsView: View {
         }
     }
     
-    @ViewBuilder
-    func buildNavigationLinkView(id: Binding<ControllerID>) -> some View {
-        NavigationLink {
-            ShortcutsControllerDetailsView(id: id)
-        } label: {
-            ControllerStateEntryView(id: id)
+    func binding(for id: ControllerID) -> Binding<ControllerID>? {
+        if let index = activated.firstIndex(of: id) {
+            return $activated[index]
         }
-        //.draggable(id.wrappedValue)
+        if let index = inactivated.firstIndex(of: id) {
+            return $inactivated[index]
+        }
+        return nil
+    }
+    
+    func deleteControllers(at offsets: IndexSet, from data: Binding<[ControllerID]>) {
+        let ids = offsets.map { filter(data)[$0].wrappedValue }
+        for id in ids {
+            Defaults.removeController(id: id)
+            if selected == id {
+                selected = nil
+            }
+        }
     }
     
     @ViewBuilder
@@ -37,30 +47,35 @@ struct ControllersSettingsView: View {
         List(selection: $selected) {
             Section("Activated") {
                 ForEach(filter($activated)) { id in
-                    buildNavigationLinkView(id: id)
+                    ControllerStateEntryView(id: id)
+                        .tag(id.wrappedValue)
                 }
                 .onDelete { indexSet in
-                    activated.remove(atOffsets: indexSet)
+                    deleteControllers(at: indexSet, from: $activated)
                 }
                 .onMove { indexSet, destination in
                     activated.move(fromOffsets: indexSet, toOffset: destination)
+                    Defaults[.activatedControllerIDs] = activated
                     selected = nil
                 }
             }
             
             Section("Inactivated") {
                 ForEach(filter($inactivated)) { id in
-                    buildNavigationLinkView(id: id)
+                    ControllerStateEntryView(id: id)
+                        .tag(id.wrappedValue)
                 }
                 .onDelete { indexSet in
-                    activated.remove(atOffsets: indexSet)
+                    deleteControllers(at: indexSet, from: $inactivated)
                 }
                 .onMove { indexSet, destination in
                     inactivated.move(fromOffsets: indexSet, toOffset: destination)
+                    Defaults[.inactivatedControllerIDs] = inactivated
                     selected = nil
                 }
             }
         }
+        .listStyle(.inset)
     }
     
     @ViewBuilder
@@ -112,34 +127,36 @@ struct ControllersSettingsView: View {
     }
     
     var body: some View {
-        NavigationSplitView {
-            Group {
+        HSplitView {
+            VStack(spacing: 0) {
+                TextField("Search", text: $searchText)
+                    .textFieldStyle(.roundedBorder)
+                    .padding(.horizontal)
+                    .padding(.top, 8)
+                
                 buildListView()
                     .animation(.easeInOut, value: activated)
                     .animation(.easeInOut, value: inactivated)
-                    .padding(.all, 0)
-                    .padding(.bottom, 32)
-                    .overlay(alignment: .bottom) {
-                        VStack {
-                            Divider()
-                            
-                            buildFooterView()
-                                .padding(.horizontal)
-                                .padding(.top, 2)
-                                .padding(.bottom, 8)
-                        }
-                    }
+                
+                Divider()
+                
+                buildFooterView()
+                    .padding(.horizontal)
+                    .padding(.vertical, 8)
             }
-            .navigationSplitViewColumnWidth(min: 250, ideal: 300)
-        } detail: {
+            .frame(minWidth: 250, idealWidth: 280, maxWidth: 340)
+            
             Group {
-                StaleView()
-                    .frame(width: 64)
+                if let selected, let id = binding(for: selected) {
+                    ShortcutsControllerDetailsView(id: id)
+                } else {
+                    StaleView()
+                        .frame(width: 64)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
             }
-            .navigationSplitViewColumnWidth(min: 450, ideal: 450)
+            .frame(minWidth: 420)
         }
-        .controlSize(.extraLarge)
-        .searchable(text: $searchText, placement: .sidebar)
         .task {
             // MARK: Update activated controller ids
             
@@ -163,4 +180,5 @@ struct ControllersSettingsView: View {
 
 #Preview {
     ControllersSettingsView()
+        .frame(width: 760, height: 560)
 }

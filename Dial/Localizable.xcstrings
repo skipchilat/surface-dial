@@ -309,35 +309,18 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Keyboard backlighting down."
+            "value" : "Toggle keyboard backlighting."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "降低键盘背光亮度。"
+            "value" : "开关键盘背光。"
           }
         }
       }
     },
     "Controllers/Builtin/Brightness: Press" : {
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Keyboard backlighting up."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "增加键盘背光亮度。"
-          }
-        }
-      }
-    },
-    "Controllers/Builtin/Brightness: Press and Rotate Clockwisely" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
@@ -354,7 +337,7 @@
         }
       }
     },
-    "Controllers/Builtin/Brightness: Rotate Clockwisely" : {
+    "Controllers/Builtin/Brightness: Press and Rotate Clockwisely" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
@@ -371,7 +354,7 @@
         }
       }
     },
-    "Controllers/Builtin/Brightness: Rotate Counterclockwisely" : {
+    "Controllers/Builtin/Brightness: Press and Rotate Counterclockwisely" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
@@ -384,6 +367,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "降低屏幕亮度。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Brightness: Rotate Clockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Keyboard backlighting up."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "增加键盘背光亮度。"
+          }
+        }
+      }
+    },
+    "Controllers/Builtin/Brightness: Rotate Counterclockwisely" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Keyboard backlighting down."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "降低键盘背光亮度。"
           }
         }
       }

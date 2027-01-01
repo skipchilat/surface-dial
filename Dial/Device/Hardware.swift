@@ -72,15 +72,6 @@ extension Hardware {
         case dial(ButtonState, Direction?)
         
         case unknown
-        
-        var debugMessage: String? {
-            switch self {
-            case .unknown:
-                "(unknown)"
-            default:
-                nil
-            }
-        }
     }
     
     enum ButtonState {
@@ -140,8 +131,7 @@ extension Hardware {
         if let dev = self.dev {
             print("Device disconnected.")
             
-            // TODO: EXC_BAD_ACCESS, why?
-            //hid_close(dev)
+            hid_close(dev)
             
             self.dev = nil
             connectionStatus = .disconnected
@@ -221,20 +211,19 @@ extension Hardware {
     func read() -> InputReport? {
         guard let dev = self.dev else { return nil }
         
-        let readBytes = hid_read(dev, readBuffer.pointer, readBuffer.size)
+        let readBytes = hid_read_timeout(dev, readBuffer.pointer, readBuffer.size, 100)
         
-        if readBytes <= 0 {
+        if readBytes == 0 {
+            return nil
+        }
+        
+        if readBytes < 0 {
             disconnect()
             return nil
         }
         
         let array = UnsafeMutableBufferPointer(start: readBuffer.pointer, count: Int(readBytes))
-        let dataStr = array.map({ String(format:"%02X", $0)}).joined(separator: " ")
-        
-        let result = parse(array)
-        print("Reading data from device: \(dataStr)", result.debugMessage ?? "")
-        
-        return result
+        return parse(array)
     }
 }
 
@@ -255,7 +244,6 @@ extension Hardware {
         
         if let thread {
             semaphore.signal()
-            disconnect()
             
             while !thread.isFinished {}
             self.thread = nil
@@ -273,20 +261,23 @@ extension Hardware {
                 }
             }
             
-            while isConnected {
+            while isConnected && isRunning {
                 switch read() {
                 case .dial(let buttonState, let direction):
-                    switch buttonState {
-                    case .pressed where lastButtonState == .released:
-                        inputHandler?.onButtonStateChanged(.pressed)
-                    case .released where lastButtonState == .pressed:
-                        inputHandler?.onButtonStateChanged(.released)
-                    default:
-                        break
-                    }
-                    
-                    if let direction {
-                        inputHandler?.onRotation(direction, buttonState)
+                    let previousButtonState = lastButtonState
+                    DispatchQueue.main.async {
+                        switch buttonState {
+                        case .pressed where previousButtonState == .released:
+                            self.inputHandler?.onButtonStateChanged(.pressed)
+                        case .released where previousButtonState == .pressed:
+                            self.inputHandler?.onButtonStateChanged(.released)
+                        default:
+                            break
+                        }
+                        
+                        if let direction {
+                            self.inputHandler?.onRotation(direction, buttonState)
+                        }
                     }
                     
                     self.lastButtonState = buttonState
@@ -295,9 +286,15 @@ extension Hardware {
                 }
             }
             
-            print("Waiting for 60 seconds before next try.")
-            let _ = semaphore.wait(timeout: .now().advanced(by: .seconds(60)))
+            if !isRunning {
+                break
+            }
+            
+            print("Waiting for 1 second before next try.")
+            let _ = semaphore.wait(timeout: .now().advanced(by: .seconds(1)))
         }
+        
+        disconnect()
     }
 }
 
@@ -322,4 +319,3 @@ extension Hardware {
         }
     }
 }
-

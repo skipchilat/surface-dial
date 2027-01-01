@@ -22,21 +22,24 @@ You can control screen brightness and keyboard backlighting through this control
 """)),
         
         rotateClockwisely: .init(localized: .init("Controllers/Builtin/Brightness: Rotate Clockwisely", defaultValue: """
-Screen brightness up.
-""")),
-        rotateCounterclockwisely: .init(localized: .init("Controllers/Builtin/Brightness: Rotate Counterclockwisely", defaultValue: """
-Screen brightness down.
-""")),
-        
-        press: .init(localized: .init("Controllers/Builtin/Brightness: Press", defaultValue: """
 Keyboard backlighting up.
 """)),
-        doublePress: .init(localized: .init("Controllers/Builtin/Brightness: Double Press", defaultValue: """
+        rotateCounterclockwisely: .init(localized: .init("Controllers/Builtin/Brightness: Rotate Counterclockwisely", defaultValue: """
 Keyboard backlighting down.
 """)),
         
-        pressAndRotateClockwisely: .init(localized: .init("Controllers/Builtin/Brightness: Press and Rotate Clockwisely", defaultValue: """
+        press: .init(localized: .init("Controllers/Builtin/Brightness: Press", defaultValue: """
 Toggle keyboard backlighting.
+""")),
+        doublePress: .init(localized: .init("Controllers/Builtin/Brightness: Double Press", defaultValue: """
+Toggle keyboard backlighting.
+""")),
+        
+        pressAndRotateClockwisely: .init(localized: .init("Controllers/Builtin/Brightness: Press and Rotate Clockwisely", defaultValue: """
+Screen brightness up.
+""")),
+        pressAndRotateCounterclockwisely: .init(localized: .init("Controllers/Builtin/Brightness: Press and Rotate Counterclockwisely", defaultValue: """
+Screen brightness down.
 """))
     )
     

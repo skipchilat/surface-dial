@@ -85,7 +85,7 @@ class MainController: ObservableObject, Controller {
     func willBeAgent() {
         dispatch = .init {
             self.isAgent = true
-            //self.callback?.window.show()
+            self.callback?.window.show()
             self.callback?.device.buzz()
             self.callback?.device.initSensitivity(autoTriggers: false)
             
@@ -104,7 +104,7 @@ class MainController: ObservableObject, Controller {
         
         if isAgent {
             isAgent = false
-            //self.callback?.window.hide()
+            self.callback?.window.hide()
             self.callback?.device.initSensitivity(autoTriggers: Defaults.currentController?.autoTriggers ?? false)
             
             print("Main controller is no longer the agent.")

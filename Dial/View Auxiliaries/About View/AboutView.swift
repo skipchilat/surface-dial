@@ -17,8 +17,9 @@ struct AboutView: View {
             // MARK: - Info
             
             VStack(spacing: 5) {
-                Image(nsImage: NSImage(named: "AppIcon")!)
+                Image("Model", label: Text("Dial"))
                     .resizable()
+                    .aspectRatio(contentMode: .fit)
                     .frame(width: 120, height: 120)
                 
                 Text(Bundle.main.appName)
@@ -37,7 +38,7 @@ struct AboutView: View {
             
             VStack {
                 Button {
-                    openURL(URL(string: "https://github.com/NNN-Studio/Dial")!)
+                    openURL(UpdateChecker.repositoryURL)
                 } label: {
                     Text("GitHub")
                         .foregroundColor(.primary)
@@ -58,7 +59,7 @@ struct AboutView: View {
                 }
             }
             
-            Link(destination: URL(string: "https://github.com/NNN-Studio/Dial/blob/main/LICENSE")!) {
+            Link(destination: UpdateChecker.licenseURL) {
                 Text("MIT License")
                     .underline()
                     .font(.caption)

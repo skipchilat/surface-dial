@@ -9,6 +9,7 @@ import SwiftUI
 import TipKit
 import Defaults
 import LaunchAtLogin
+import SFSafeSymbols
 
 struct GeneralSettingsView: View {
     let connectViaBluetoothTip = ConnectViaBluetoothTip()
@@ -99,16 +100,14 @@ struct GeneralSettingsView: View {
                 Section {
                     Picker("Sensitivity", selection: $globalSensitivity) {
                         ForEach(Sensitivity.allCases) { sensitivity in
-                            Text(sensitivity.name)
-                                .badge(Text(sensitivity.symbol.unicode!))
+                            Label(sensitivity.name, systemSymbol: sensitivity.symbol)
                         }
                     }
                     .badge(Text(globalSensitivity.symbol.image))
                     
                     Picker("Direction", selection: $globalDirection) {
                         ForEach(Direction.allCases) { direction in
-                            Text(direction.name)
-                                .badge(Text(direction.symbol.unicode!))
+                            Label(direction.name, systemSymbol: direction.symbol)
                         }
                     }
                     .badge(Text(globalDirection.symbol.image))
@@ -125,21 +124,18 @@ struct GeneralSettingsView: View {
             // MARK: Update connection status
             
             for await _ in observationTrackingStream({ dial.hardware.connectionStatus }) {
-                // Due to a strange delay in `connectionStatus`, we need this async block to guarantee the correct result.
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                    let connectionStatus = dial.hardware.connectionStatus
-                    isConnected = connectionStatus.isConnected
-                    
-                    if reconnectButtonHasPerformed && isConnected {
-                        ConnectViaBluetoothTip.didConnect.sendDonation()
-                    }
-                    
-                    switch connectionStatus {
-                    case .connected(let string):
-                        serial = string
-                    case .disconnected:
-                        serial = nil
-                    }
+                let connectionStatus = dial.hardware.connectionStatus
+                isConnected = connectionStatus.isConnected
+                
+                if reconnectButtonHasPerformed && isConnected {
+                    ConnectViaBluetoothTip.didConnect.sendDonation()
+                }
+                
+                switch connectionStatus {
+                case .connected(let string):
+                    serial = string
+                case .disconnected:
+                    serial = nil
                 }
             }
         }
@@ -148,5 +144,5 @@ struct GeneralSettingsView: View {
 
 #Preview {
     GeneralSettingsView()
-        .frame(width: 450, height: 1200)
+        .frame(width: 760, height: 1200)
 }

@@ -46,46 +46,31 @@ struct SettingsView: View {
                 .tabItem {
                     Tab.general.tabItemView
                 }
-                .frame(width: 450)
+                .frame(width: 760)
                 .fixedSize()
             
-            DummyView() // This is actually unreachable
+            ControllersSettingsView()
                 .tag(Tab.controllers)
                 .tabItem {
                     Tab.controllers.tabItemView
                 }
+                .frame(width: 760, height: 560)
             
             DialMenuSettingsView()
                 .tag(Tab.dialMenu)
                 .tabItem {
                     Tab.dialMenu.tabItemView
                 }
-                .frame(width: 450)
+                .frame(width: 760)
+                .fixedSize()
             
             MoreSettingsView()
                 .tag(Tab.more)
                 .tabItem {
                     Tab.more.tabItemView
                 }
-                .frame(width: 450)
+                .frame(width: 760)
                 .fixedSize()
-        }
-        .orSomeView(condition: selectedTab == .controllers) {
-            /// Special case for the controllers view's ``NavigationSplitView`` (which is ``TabView`` incompatible)
-            ControllersSettingsView()
-                .frame(minHeight: 450, idealHeight: 600)
-                .toolbar {
-                    ForEach(Tab.allCases) { tab in
-                        Button {
-                            selectedTab = tab
-                        } label: {
-                            tab.tabItemView
-                        }
-                        .disabled(tab == selectedTab)
-                    }
-                }
-                .controlSize(.extraLarge)
-                .navigationTitle("Controllers")
         }
         .task {
             // Tips tasks

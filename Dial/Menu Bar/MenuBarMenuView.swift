@@ -9,10 +9,12 @@ import SwiftUI
 import SettingsAccess
 import Defaults
 import LaunchAtLogin
+import SFSafeSymbols
 
 struct MenuBarMenuView: View {
     @State var isConnected: Bool = false
     @State var serial: String? = nil
+    @State var batteryPercent: Int? = nil
     
     @Default(.activatedControllerIDs) var activatedControllerIDs
     @Default(.currentControllerID) var currentControllerID
@@ -33,8 +35,13 @@ struct MenuBarMenuView: View {
         Button {
             // Nothing to do
         } label: {
-            Text("Surface Dial")
-            Image(systemSymbol: .hockeyPuck)
+            Text(statusTitle)
+            dialMenuImage
+                .renderingMode(.original)
+                .resizable()
+                .interpolation(.high)
+                .scaledToFit()
+                .frame(width: 22, height: 16)
         }
         .disabled(true)
         .badge(Text(serial ?? ""))
@@ -78,23 +85,27 @@ struct MenuBarMenuView: View {
         
         Picker(selection: $globalSensitivity) {
             ForEach(Sensitivity.allCases) { sensitivity in
-                Text(sensitivity.title)
-                    .badge(Text(sensitivity.symbol.unicode!))
+                Label(sensitivity.title, systemSymbol: sensitivity.symbol)
             }
         } label: {
-            Text(.init(localized: .init("Menu: Sensitivity", defaultValue: "Sensitivity")))
+            Label {
+                Text(.init(localized: .init("Menu: Sensitivity", defaultValue: "Sensitivity")))
+            } icon: {
+                globalSensitivity.symbol.image
+            }
         }
-        .badge(Text(globalSensitivity.symbol.unicode!))
         
         Picker(selection: $globalDirection) {
             ForEach(Direction.allCases) { direction in
-                Text(direction.title)
-                    .badge(Text(direction.symbol.unicode!))
+                Label(direction.title, systemSymbol: direction.symbol)
             }
         } label: {
-            Text(.init(localized: .init("Menu: Direction", defaultValue: "Direction")))
+            Label {
+                Text(.init(localized: .init("Menu: Direction", defaultValue: "Direction")))
+            } icon: {
+                globalDirection.symbol.image
+            }
         }
-        .badge(Text(globalDirection.symbol.unicode!))
         
         Divider()
         
@@ -138,18 +149,45 @@ struct MenuBarMenuView: View {
             // MARK: Update conenction status
             
             for await _ in observationTrackingStream({ dial.hardware.connectionStatus }) {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                    let connectionStatus = dial.hardware.connectionStatus
-                    isConnected = connectionStatus.isConnected
-                    
-                    switch connectionStatus {
-                    case .connected(let string):
-                        serial = string
-                    case .disconnected:
-                        serial = nil
-                    }
+                let connectionStatus = dial.hardware.connectionStatus
+                isConnected = connectionStatus.isConnected
+                
+                switch connectionStatus {
+                case .connected(let string):
+                    serial = string
+                case .disconnected:
+                    serial = nil
+                    batteryPercent = nil
                 }
             }
         }
+        .task {
+            for await _ in observationTrackingStream({ DialBatteryMonitor.shared.batteryPercent }) {
+                DispatchQueue.main.async {
+                    batteryPercent = DialBatteryMonitor.shared.batteryPercent
+                }
+            }
+        }
+    }
+    
+    private var statusTitle: String {
+        if let batteryPercent {
+            "Surface Dial  \(batteryPercent)%"
+        } else {
+            "Surface Dial"
+        }
+    }
+    
+    private var dialMenuImage: Image {
+        guard
+            let source = NSImage(named: "DialMenuIcon"),
+            let image = source.copy() as? NSImage
+        else {
+            return Image("DialMenuIcon")
+        }
+        
+        image.isTemplate = false
+        image.size = NSSize(width: 22, height: 16)
+        return Image(nsImage: image)
     }
 }

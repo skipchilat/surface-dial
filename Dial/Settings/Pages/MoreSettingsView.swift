@@ -11,14 +11,14 @@ import Defaults
 struct MoreSettingsView: View {
     @Environment(\.openURL) private var openURL
     
-    @State var test: Bool = false
+    @Default(.automaticallyChecksForUpdates) private var automaticallyChecksForUpdates
     @State var isAccessibilityAccessGranted: Bool = false
     @State var isShowingDataRestoration: Bool = false
     
     var body: some View {
         Form {
             Section {
-                Toggle("Automatically checks for updates", isOn: $test)
+                Toggle("Automatically checks for updates", isOn: $automaticallyChecksForUpdates)
             } header: {
                 HStack {
                     VStack(alignment: .leading, spacing: 0) {
@@ -30,8 +30,7 @@ struct MoreSettingsView: View {
                     Spacer()
                     
                     Button("Check for Updates…") {
-                        //updater.checkForUpdates()
-                        print("Check for updates")
+                        UpdateChecker.check(presentResult: true)
                     }
                     .buttonStyle(.link)
                     .foregroundStyle(Color.accentColor)
@@ -89,7 +88,7 @@ By sending feedbacks, you can report bugs, request features or more. Issue templ
                     
                     ShrinkableEqualWidthVStack {
                         Button {
-                            openURL(URL(string: "placeholder")!)
+                            openURL(UpdateChecker.feedbackURL)
                         } label: {
                             Image(systemSymbol: .rectanglePortraitAndArrowRight)
                                 .frame(width: 20, alignment: .center)

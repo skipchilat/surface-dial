@@ -15,13 +15,11 @@ import SwiftUI
 class SurfaceDial {
     var hardware: Hardware = .init()
     
-    /*
-    var window: DialWindow = .init(
+    lazy var window: DialWindow = .init(
         styleMask: [.borderless],
         backing: .buffered,
         defer: true
     )
-     */
     
     var controller: Controller? {
         MainController.instance.isAgent ? MainController.instance : Defaults.currentController
@@ -67,6 +65,7 @@ extension SurfaceDial: InputHandler {
         
         switch buttonState {
         case .pressed:
+            window.model.isPressed = true
             // Trigger press and hold
             if !MainController.instance.isAgent {
                 MainController.instance.willBeAgent()
@@ -74,6 +73,7 @@ extension SurfaceDial: InputHandler {
             
             timestamps.buttonPressed = .now
         case .released:
+            window.model.isPressed = false
             MainController.instance.discardUpcomingAgentRole()
             
             let clickInterval = Date.now.timeIntervalSince(timestamps.buttonPressed)
@@ -169,11 +169,9 @@ extension SurfaceDial {
             dial.hardware.callback
         }
         
-        /*
         var window: DialWindow {
             dial.window
         }
-         */
     }
 }
 

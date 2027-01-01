@@ -7,6 +7,7 @@
 
 import SwiftUI
 import MenuBarExtraAccess
+import Defaults
 
 var dial: SurfaceDial = .init()
 
@@ -23,6 +24,7 @@ func notifyTaskStart(_ message: String, _ sender: Any? = nil) {
 @main
 struct DialApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    @StateObject private var menuBarVisibility = MenuBarVisibility.shared
     @State var isMenuBarItemPresented: Bool = false
     
     var body: some Scene {
@@ -30,7 +32,10 @@ struct DialApp: App {
             SettingsView()
         }
         
-        MenuBarExtra("Dial", image: "None") {
+        MenuBarExtra("Dial", image: "None", isInserted: Binding(
+            get: { menuBarVisibility.isInserted },
+            set: { _ in }
+        )) {
             MenuBarMenuView()
         }
         .menuBarExtraStyle(.menu)

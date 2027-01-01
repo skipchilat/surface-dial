@@ -6,99 +6,130 @@
 //
 
 import SwiftUI
-import Combine
 import Defaults
+import SFSafeSymbols
 
-/*
-struct RadialMenuView: View {
-    let diameter: CGFloat = 100
+enum DialMenuIconDirection {
+    case upper
+    case lower
+}
+
+@Observable
+final class DialMenuModel {
+    var showDetails = true
+    var radiansOffset: Double = 0
+    var iconDirection: DialMenuIconDirection = .upper
+    var isPressed = false
+}
+
+struct DialMenuView: View {
+    static let innerDiameter: CGFloat = 220
+    static let shadowPadding: CGFloat = 24
     
-    @Default(.currentControllerID) var current
-    @Default(.activatedControllerIDs) var available
+    var model: DialMenuModel
+    var isPreview: Bool = false
     
-    private let isPreview: Bool
+    @Default(.currentControllerID) private var currentControllerID
+    @Default(.activatedControllerIDs) private var activatedControllerIDs
+    @Default(.dialMenuThickness) private var thickness
+    @Default(.dialMenuAnimation) private var animation
     
-    @State var angle: Double = .zero
-    @State var timer: Publishers.Autoconnect<Timer.TimerPublisher>
+    private var outerDiameter: CGFloat {
+        Self.innerDiameter + thickness.value * 2
+    }
     
-    @Default(.dialMenuThickness) var thickness
-    @Default(.dialMenuAnimation) var animation
+    private var ringRadius: CGFloat {
+        (Self.innerDiameter + outerDiameter) / 4
+    }
     
-    init(isPreview: Bool = false) {
-        self.isPreview = isPreview
-        
-        if isPreview {
-            self._timer = State(initialValue: Timer.publish(every: 1, on: .main, in: .common).autoconnect())
-        } else {
-            self._timer = State(initialValue: Timer.publish(every: -1, on: .main, in: .common).autoconnect())
-        }
+    private var currentIndex: Int {
+        guard let currentControllerID else { return 0 }
+        return activatedControllerIDs.firstIndex(of: currentControllerID) ?? 0
+    }
+    
+    private var ringRotation: Double {
+        let count = max(activatedControllerIDs.count, 1)
+        return Double(currentIndex) / Double(count) * 360 + model.radiansOffset * 180 / .pi
+    }
+    
+    private var currentController: Controller? {
+        currentControllerID?.controller ?? activatedControllerIDs.first?.controller
     }
     
     var body: some View {
-        VStack {
-            Spacer()
-            HStack {
-                Spacer()
+        ZStack {
+            VisualEffectView(material: .menu, blendingMode: .behindWindow, masksToCircle: true)
+                .opacity(model.showDetails ? 1 : 0.35)
+            
+            VisualEffectView(material: .hudWindow, blendingMode: .behindWindow, masksToCircle: true)
+                .padding(thickness.value * 0.15)
+                .opacity(model.showDetails ? 1 : 0.35)
+            
+            VisualEffectView(material: .contentBackground, blendingMode: .behindWindow, masksToCircle: true)
+                .frame(width: Self.innerDiameter, height: Self.innerDiameter)
+            
+            iconRing
+                .opacity(model.showDetails ? 1 : 0)
+            
+            centerContent
+        }
+        .frame(width: outerDiameter, height: outerDiameter)
+        .shadow(radius: isPreview ? 6 : 10)
+        .scaleEffect(isPreview ? 1 : (model.isPressed ? 0.9 : 1))
+        .padding(Self.shadowPadding)
+        .animation(isPreview ? nil : .easeInOut(duration: 0.1), value: model.isPressed)
+        .animation(isPreview ? nil : animation.value, value: currentControllerID)
+        .animation(isPreview ? nil : animation.value, value: model.radiansOffset)
+        .animation(isPreview ? nil : .easeInOut(duration: 0.15), value: model.showDetails)
+    }
+    
+    private var iconRing: some View {
+        ZStack {
+            ForEach(Array(activatedControllerIDs.enumerated()), id: \.offset) { index, id in
+                let count = max(activatedControllerIDs.count, 1)
+                let angle = Double(index) / Double(count) * 360
+                let isCurrent = index == currentIndex
                 
-                ZStack {
-                    ZStack {
-                        VisualEffectView(material: .hudWindow, blendingMode: .behindWindow)
-                        
-                        Rectangle()
-                            .fill(.accentColor)
-                            .mask {
-                                Color.clear
-                                    .overlay {
-                                        ZStack {
-                                            if self.currentAction.direction.shouldFillRadialMenu {
-                                                Color.white
-                                            }
-                                            
-                                            ZStack {
-                                                Segment(angle: angle, diameter: diameter)
-                                            }
-                                            .compositingGroup()
-                                        }
-                                    }
-                            }
-                        
-                        Circle()
-                            .stroke(.quinary, lineWidth: 2)
-                        
-                        Circle()
-                            .stroke(.quinary, lineWidth: 2)
-                            .padding(thickness.number)
-                    }
-                    .mask {
-                        Circle()
-                    }
-                }
-                .frame(width: diameter, height: diameter)
-                
-                Spacer()
+                id.controller.symbol.image
+                    .font(.system(size: thickness.value * 0.55, weight: .regular))
+                    .foregroundStyle(isCurrent ? Color.accentColor : Color.secondary)
+                    .opacity(isCurrent ? 1 : 0.8)
+                    .offset(y: -ringRadius)
+                    .rotationEffect(.degrees(angle))
+            }
+        }
+        .rotationEffect(.degrees(-ringRotation))
+    }
+    
+    private var centerContent: some View {
+        VStack(spacing: 10) {
+            if model.iconDirection == .lower {
+                titleText
             }
             
-            Spacer()
-        }
-        .shadow(radius: 10)
-        .animation(animation.animation, value: current)
-        .onChange(of: current) { _ in
-            if let index = available.firstIndex(of: current) {
-                let closestAngle: Angle = .degrees(angle).angleDifference(to: target)
-                let animate: Bool = abs(closestAngle.degrees) < 179
-                
-                let defaultAnimation = AnimationConfiguration.fast.radialMenuAngle
-                let noAnimation = Animation.linear(duration: 0)
-                
-                withAnimation(animate ? defaultAnimation : noAnimation) {
-                    self.angle += closestAngle.degrees
-                }
+            if !model.showDetails, let symbol = currentController?.symbol {
+                symbol.image
+                    .font(.system(size: Self.innerDiameter * 0.135, weight: .medium))
+                    .foregroundStyle(.tertiary)
+            }
+            
+            if model.iconDirection == .upper {
+                titleText
             }
         }
+        .offset(y: model.showDetails ? 0 : (model.iconDirection == .upper ? -Self.innerDiameter / 8 : Self.innerDiameter / 8))
+    }
+    
+    private var titleText: some View {
+        Text(currentController?.name ?? controllerNamePlaceholder)
+            .font(.system(size: Self.innerDiameter * 0.0875, weight: .medium))
+            .foregroundStyle(model.showDetails ? Color.accentColor : Color.primary)
+            .multilineTextAlignment(.center)
+            .frame(width: Self.innerDiameter - 24)
     }
 }
 
 #Preview {
-    RadialMenuView()
+    DialMenuView(model: DialMenuModel(), isPreview: true)
+        .padding(40)
 }
- */
