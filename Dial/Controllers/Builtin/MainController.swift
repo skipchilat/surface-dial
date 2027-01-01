@@ -88,8 +88,6 @@ class MainController: ObservableObject, Controller {
             self.callback?.window.show()
             self.callback?.device.buzz()
             self.callback?.device.initSensitivity(autoTriggers: false)
-            
-            print("Main controller is now the agent.")
         }
         
         DispatchQueue.main.asyncAfter(deadline: .now() + NSEvent.doubleClickInterval, execute: dispatch!)
@@ -106,8 +104,6 @@ class MainController: ObservableObject, Controller {
             isAgent = false
             self.callback?.window.hide()
             self.callback?.device.initSensitivity(autoTriggers: Defaults.currentController?.autoTriggers ?? false)
-            
-            print("Main controller is no longer the agent.")
         }
     }
 }

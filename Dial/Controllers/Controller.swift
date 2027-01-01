@@ -163,7 +163,10 @@ extension ControllerID: Transferable {
         DataRepresentation(contentType: .controllerID) { id in
             try JSONEncoder().encode(id).base64EncodedData()
         } importing: { data in
-            try JSONDecoder().decode(ControllerID.self, from: data)
+            guard let decoded = Data(base64Encoded: data) else {
+                throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "ControllerID is not valid base64."))
+            }
+            return try JSONDecoder().decode(ControllerID.self, from: decoded)
         }
     }
 }

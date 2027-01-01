@@ -25,7 +25,7 @@ Surface Dial (Bluetooth HID)
 
 `DialApp` creates a global `dial` instance. `AppDelegate` forces that instance to load, switches the process to accessory activation policy, and requests Accessibility.
 
-HID reads run on a background thread. Button and rotation callbacks are dispatched to the main thread before controllers post `CGEvent`s.
+HID reads run on a background thread. Button and rotation callbacks are dispatched to the main thread before controllers post `CGEvent`s. `connectionStatus` is published on the main queue.
 
 ## Device layer
 
@@ -138,4 +138,4 @@ Dial.xcodeproj
 
 ## Concurrency notes
 
-HID reads run on a dedicated `Thread`. Button and rotation callbacks are dispatched to the main queue before controllers post events. Button-state UI updates are dispatched to the main queue with a 10 ms delay. Menu and settings views observe `Hardware.connectionStatus` through `observationTrackingStream` and apply the published status immediately.
+HID reads run on a dedicated `Thread`. Button and rotation callbacks are dispatched to the main queue before controllers post events. `connectionStatus` is published on the main queue. Menu and settings views observe `Hardware.connectionStatus` through `observationTrackingStream` and apply the published status immediately.

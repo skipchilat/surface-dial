@@ -102,8 +102,6 @@ extension SurfaceDial: InputHandler {
             // Rotation ended
             rotationBehavior.started = nil
             rotationBehavior.degrees = 0
-            
-            print("Rotation ended.")
         }
         
         let lastStage = (
@@ -143,8 +141,6 @@ extension SurfaceDial: InputHandler {
             // Check threshold
             let started = rotationBehavior.degrees.magnitude > 10
             if started {
-                print("Rotation started.")
-                
                 rotationBehavior.started = .now
             }
         }

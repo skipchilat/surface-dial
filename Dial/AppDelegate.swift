@@ -49,8 +49,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.setActivationPolicy(.accessory)
         
         // Force load dial instance
-        print("!!! Force loaded \(dial) !!!")
-        
+        _ = dial
         _ = MenuBarVisibility.shared
         DialBatteryMonitor.shared.start()
         PermissionsManager.requestAccess()

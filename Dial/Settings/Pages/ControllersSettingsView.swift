@@ -42,6 +42,28 @@ struct ControllersSettingsView: View {
         }
     }
     
+    func moveControllers(from offsets: IndexSet, to destination: Int, in data: Binding<[ControllerID]>) {
+        let visible = filter(data).map(\.wrappedValue)
+        let moving = offsets.map { visible[$0] }
+        var items = data.wrappedValue
+        items.removeAll { moving.contains($0) }
+        
+        var visibleDestination = destination
+        while visibleDestination < visible.count, moving.contains(visible[visibleDestination]) {
+            visibleDestination += 1
+        }
+        
+        let insertIndex: Int
+        if visibleDestination < visible.count, let index = items.firstIndex(of: visible[visibleDestination]) {
+            insertIndex = index
+        } else {
+            insertIndex = items.count
+        }
+        
+        items.insert(contentsOf: moving, at: insertIndex)
+        data.wrappedValue = items
+    }
+    
     @ViewBuilder
     func buildListView() -> some View {
         List(selection: $selected) {
@@ -54,7 +76,7 @@ struct ControllersSettingsView: View {
                     deleteControllers(at: indexSet, from: $activated)
                 }
                 .onMove { indexSet, destination in
-                    activated.move(fromOffsets: indexSet, toOffset: destination)
+                    moveControllers(from: indexSet, to: destination, in: $activated)
                     Defaults[.activatedControllerIDs] = activated
                     selected = nil
                 }
@@ -69,7 +91,7 @@ struct ControllersSettingsView: View {
                     deleteControllers(at: indexSet, from: $inactivated)
                 }
                 .onMove { indexSet, destination in
-                    inactivated.move(fromOffsets: indexSet, toOffset: destination)
+                    moveControllers(from: indexSet, to: destination, in: $inactivated)
                     Defaults[.inactivatedControllerIDs] = inactivated
                     selected = nil
                 }

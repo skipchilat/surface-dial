@@ -13,14 +13,6 @@ var dial: SurfaceDial = .init()
 
 var controllerNamePlaceholder: String = .init(localized: .init("Controller Name Placeholder", defaultValue: "New Controller"))
 
-func notifyTaskStart(_ message: String, _ sender: Any? = nil) {
-    print("!!! Task started: \(message) !!!", terminator: "")
-    if let sender {
-        print(" (\(String(describing: type(of: sender))))", terminator: "")
-    }
-    print()
-}
-
 @main
 struct DialApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
