@@ -71,6 +71,8 @@ enum UpdateChecker {
     
     @MainActor
     private static func present(_ outcome: Outcome, force: Bool) {
+        NSApp.activate(ignoringOtherApps: true)
+        
         switch outcome {
         case .upToDate(let current):
             guard force else { return }

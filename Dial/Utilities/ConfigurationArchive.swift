@@ -65,20 +65,24 @@ struct ControllersDataArchive: Codable {
 
 enum ConfigurationArchive {
     static func exportGlobal() {
+        NSApp.activate(ignoringOtherApps: true)
         export(GlobalConfigurationArchive.current(), suggestedName: "Dial Global Configurations.json")
     }
     
     static func exportControllers() {
+        NSApp.activate(ignoringOtherApps: true)
         export(ControllersDataArchive.current(), suggestedName: "Dial Controllers Data.json")
     }
     
     static func importGlobal() {
+        NSApp.activate(ignoringOtherApps: true)
         guard let archive: GlobalConfigurationArchive = importArchive() else { return }
         guard confirmOverwrite("global configurations") else { return }
         archive.apply()
     }
     
     static func importControllers() {
+        NSApp.activate(ignoringOtherApps: true)
         guard let archive: ControllersDataArchive = importArchive() else { return }
         guard confirmOverwrite("controllers data") else { return }
         archive.apply()
