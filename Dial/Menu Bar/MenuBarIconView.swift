@@ -15,8 +15,12 @@ struct MenuBarIconView: View {
     
     var body: some View {
         HStack(spacing: 2) {
-            Image(systemSymbol: .hockeyPuckFill)
-                .imageScale(.large)
+            Image("DialGlyph")
+                .renderingMode(.template)
+                .resizable()
+                .interpolation(.high)
+                .scaledToFit()
+                .frame(width: 22, height: 16)
             
             if isConnected, let controllerSymbol {
                 Image(systemSymbol: controllerSymbol)

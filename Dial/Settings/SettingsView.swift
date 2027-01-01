@@ -24,7 +24,10 @@ struct SettingsView: View {
                     Image(systemSymbol: .gear)
                     Text("General")
                 case .controllers:
-                    Image(systemSymbol: .dialHigh)
+                    Image("DialMenuIcon")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 22, height: 16)
                     Text("Controllers")
                 case .dialMenu:
                     Image(systemSymbol: .circleCircle)

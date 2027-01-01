@@ -55,6 +55,7 @@ struct ControllerStateEntryView: View {
                 }
             }
             .lineLimit(1)
+            .textSelection(.disabled)
             
             Spacer()
             
