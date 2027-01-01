@@ -2,7 +2,7 @@
 
 A controller receives dial events and performs an action. Dial ships four built-in controllers and supports custom shortcut controllers.
 
-Built-in controllers cannot be renamed or reconfigured. Their detail pane shows a description of the intended actions. For Brightness, that description and the runtime handlers currently differ; this page follows the runtime handlers.
+Built-in controllers cannot be renamed or reconfigured. Their detail pane shows a description of the intended actions.
 
 ## Shared behavior
 
@@ -44,8 +44,6 @@ The double-click path sends play / pause a second time so the first click’s pa
 
 Rotation type: continuous. Haptics: off.
 
-Runtime behavior:
-
 | Gesture | Action |
 |---|---|
 | Rotate clockwise | Keyboard backlight up |
@@ -54,8 +52,6 @@ Runtime behavior:
 | Double-click | Toggle keyboard backlight (same handler as click) |
 | Press and rotate clockwise | Screen brightness up (`⇧⌥` + brightness key) |
 | Press and rotate counterclockwise | Screen brightness down (`⇧⌥` + brightness key) |
-
-The in-app description currently says rotation changes screen brightness, press raises keyboard backlight, double-press lowers it, and press-and-rotate toggles keyboard backlight. The handlers above are what the dial actually posts.
 
 ## Mission
 

@@ -144,17 +144,15 @@ struct MenuBarMenuView: View {
             // MARK: Update conenction status
             
             for await _ in observationTrackingStream({ dial.hardware.connectionStatus }) {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                    let connectionStatus = dial.hardware.connectionStatus
-                    isConnected = connectionStatus.isConnected
-                    
-                    switch connectionStatus {
-                    case .connected(let string):
-                        serial = string
-                    case .disconnected:
-                        serial = nil
-                        batteryPercent = nil
-                    }
+                let connectionStatus = dial.hardware.connectionStatus
+                isConnected = connectionStatus.isConnected
+                
+                switch connectionStatus {
+                case .connected(let string):
+                    serial = string
+                case .disconnected:
+                    serial = nil
+                    batteryPercent = nil
                 }
             }
         }

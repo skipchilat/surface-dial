@@ -41,7 +41,7 @@ Official script:
 ./build_hidapi.sh
 ```
 
-That script runs CMake twice: a native static build, then an x86_64 build targeting macOS 10.15. CMake must be on `PATH`.
+That script runs CMake twice: a native static build, then an x86_64 build targeting macOS 10.15. It uses `cmake` from `PATH` when present, then looks in `/opt/homebrew/bin/cmake`, `/usr/local/bin/cmake`, and `/Applications/CMake.app/Contents/bin/cmake`. If none of those exist, the script exits with an error.
 
 If CMake is unavailable, a native static library can be produced with the compiler:
 
@@ -103,7 +103,6 @@ Xcode resolves these from GitHub:
 | Package | Pin in `Package.resolved` |
 |---|---|
 | [Defaults](https://github.com/sindresorhus/Defaults) | `main` @ `0f73f94` |
-| [ISSoundAdditions](https://github.com/InerziaSoft/ISSoundAdditions) | `master` @ `4b555f0` |
 | [LaunchAtLogin](https://github.com/sindresorhus/LaunchAtLogin) | `main` @ `d811817` |
 | [MenuBarExtraAccess](https://github.com/orchetect/MenuBarExtraAccess) | 1.0.5 |
 | [SettingsAccess](https://github.com/orchetect/SettingsAccess) | 1.4.0 |

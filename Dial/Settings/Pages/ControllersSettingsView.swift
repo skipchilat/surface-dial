@@ -32,6 +32,16 @@ struct ControllersSettingsView: View {
         return nil
     }
     
+    func deleteControllers(at offsets: IndexSet, from data: Binding<[ControllerID]>) {
+        let ids = offsets.map { filter(data)[$0].wrappedValue }
+        for id in ids {
+            Defaults.removeController(id: id)
+            if selected == id {
+                selected = nil
+            }
+        }
+    }
+    
     @ViewBuilder
     func buildListView() -> some View {
         List(selection: $selected) {
@@ -41,7 +51,7 @@ struct ControllersSettingsView: View {
                         .tag(id.wrappedValue)
                 }
                 .onDelete { indexSet in
-                    activated.remove(atOffsets: indexSet)
+                    deleteControllers(at: indexSet, from: $activated)
                 }
                 .onMove { indexSet, destination in
                     activated.move(fromOffsets: indexSet, toOffset: destination)
@@ -56,7 +66,7 @@ struct ControllersSettingsView: View {
                         .tag(id.wrappedValue)
                 }
                 .onDelete { indexSet in
-                    activated.remove(atOffsets: indexSet)
+                    deleteControllers(at: indexSet, from: $inactivated)
                 }
                 .onMove { indexSet, destination in
                     inactivated.move(fromOffsets: indexSet, toOffset: destination)

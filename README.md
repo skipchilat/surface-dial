@@ -30,7 +30,7 @@ cd surface-dial
 open Dial.xcodeproj
 ```
 
-`build_hidapi.sh` needs CMake. Full build, signing, and fallback compile steps are in [docs/building.md](docs/building.md).
+`build_hidapi.sh` needs CMake. The script looks on `PATH`, then in common install locations. Full build, signing, and fallback compile steps are in [docs/building.md](docs/building.md).
 
 The Xcode project currently signs with team `7XRF3J9RS4`. Set the team to your Apple Development identity before a signed run.
 

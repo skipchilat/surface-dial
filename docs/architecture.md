@@ -135,8 +135,7 @@ Dial.xcodeproj
 - MenuBarExtraAccess for the custom status item
 - SettingsAccess for the Settings menu item
 - LaunchAtLogin for the login-item toggle
-- ISSoundAdditions is linked and imported by Playback; volume changes currently go through `Input.postAuxKeys`
 
 ## Concurrency notes
 
-HID reads run on a dedicated `Thread`. Button and rotation callbacks are dispatched to the main queue before controllers post events. Button-state UI updates are dispatched to the main queue with a 10 ms delay. Menu and settings views observe `Hardware.connectionStatus` through `observationTrackingStream`, then apply another 100 ms main-queue delay before reading the published status.
+HID reads run on a dedicated `Thread`. Button and rotation callbacks are dispatched to the main queue before controllers post events. Button-state UI updates are dispatched to the main queue with a 10 ms delay. Menu and settings views observe `Hardware.connectionStatus` through `observationTrackingStream` and apply the published status immediately.

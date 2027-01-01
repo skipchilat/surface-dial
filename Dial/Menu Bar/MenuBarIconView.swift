@@ -32,10 +32,7 @@ struct MenuBarIconView: View {
             // MARK: Update connection status
             
             for await _ in observationTrackingStream({ dial.hardware.connectionStatus }) {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                    let connectionStatus = dial.hardware.connectionStatus
-                    isConnected = connectionStatus.isConnected
-                }
+                isConnected = dial.hardware.connectionStatus.isConnected
             }
             
             // MARK: Update current controller

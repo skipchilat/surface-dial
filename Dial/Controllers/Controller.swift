@@ -147,8 +147,8 @@ extension ControllerID: CustomDebugStringConvertible {
 
 extension ControllerID: LosslessStringConvertible {
     init?(_ description: String) {
-        guard let data = description.data(using: .utf8) else { return nil }
-        guard let id = try? JSONDecoder().decode(ControllerID.self, from: data.base64EncodedData()) else { return nil }
+        guard let data = Data(base64Encoded: description) else { return nil }
+        guard let id = try? JSONDecoder().decode(ControllerID.self, from: data) else { return nil }
         self = id
     }
     

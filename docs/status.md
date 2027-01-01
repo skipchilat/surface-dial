@@ -28,14 +28,7 @@ The root README still describes Dial as a work in progress. This page records th
 - System Settings Bluetooth and the system Batteries widget still use the generic Bluetooth icon for the Surface Dial. Dial shows the dial image in its own menu and widget instead.
 - Battery percentage needs Bluetooth permission for Dial. An unsigned Debug build can be denied that permission when launched as `Dial.app`.
 - The Dial widget needs a signed build and the `group.studio.nnn.Dial` app group before it can show live status. An unsigned build may not appear in the widget gallery.
-- `build_hidapi.sh` requires a system CMake install.
-- Brightness controller description text disagrees with the rotation and click handlers. See [Controllers](controllers.md).
-- In Controllers settings, swipe-to-delete on the **Inactivated** list calls `activated.remove(atOffsets:)`.
-- `ControllerID` string conversion base64-encodes JSON, then tries to decode the original description bytes.
-- Acknowledgements omit ISSoundAdditions; that entry is commented out.
-- Playback imports ISSoundAdditions and leaves that module unused.
-- Menu bar and settings connection labels wait 100 ms after an observation change before reading status, which the code comments describe as a delay workaround.
-- Hardware logs every report to stdout.
+- `build_hidapi.sh` requires CMake. The script looks on `PATH`, then in `/opt/homebrew/bin`, `/usr/local/bin`, and `/Applications/CMake.app`.
 - Update checks report the latest GitHub release. They do not download or install a new build. If the repository has no published release, a manual check says so.
 
 ## README checklist vs source

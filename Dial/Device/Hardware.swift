@@ -72,15 +72,6 @@ extension Hardware {
         case dial(ButtonState, Direction?)
         
         case unknown
-        
-        var debugMessage: String? {
-            switch self {
-            case .unknown:
-                "(unknown)"
-            default:
-                nil
-            }
-        }
     }
     
     enum ButtonState {
@@ -232,12 +223,7 @@ extension Hardware {
         }
         
         let array = UnsafeMutableBufferPointer(start: readBuffer.pointer, count: Int(readBytes))
-        let dataStr = array.map({ String(format:"%02X", $0)}).joined(separator: " ")
-        
-        let result = parse(array)
-        print("Reading data from device: \(dataStr)", result.debugMessage ?? "")
-        
-        return result
+        return parse(array)
     }
 }
 
