@@ -23,6 +23,16 @@ enum ControllerID: Codable, Hashable, Defaults.Serializable, Equatable {
         
         case mission
         
+        case keyboardBacklight
+        
+        case volume
+        
+        case zoom
+        
+        case tabs
+        
+        case desktops
+        
         var controller: Controller {
             switch self {
             case .main:
@@ -35,6 +45,16 @@ enum ControllerID: Codable, Hashable, Defaults.Serializable, Equatable {
                 BrightnessController.instance
             case .mission:
                 MissionController.instance
+            case .keyboardBacklight:
+                KeyboardBacklightController.instance
+            case .volume:
+                VolumeController.instance
+            case .zoom:
+                ZoomController.instance
+            case .tabs:
+                TabsController.instance
+            case .desktops:
+                DesktopsController.instance
             }
         }
         
