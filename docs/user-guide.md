@@ -20,7 +20,7 @@ The Xcode project targets macOS 14.4. Bundle identifier: `studio.nnn.Dial`.
 
 If the dial is already paired and Dial still shows disconnected, use the reconnect button in **Settings → General**, or the reconnect item in the menu bar menu.
 
-After a failed connection or a disconnect, Dial waits 60 seconds before trying again.
+After a failed connection or a disconnect, Dial waits 1 second before trying again.
 
 ## Menu bar
 

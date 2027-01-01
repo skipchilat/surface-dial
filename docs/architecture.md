@@ -36,7 +36,7 @@ Connection loop:
 3. Buzz three times
 4. Write a feature report that sets 360 steps per turn and the haptic mode
 5. Block on `hid_read`
-6. On a failed read, drop the device and wait 60 seconds
+6. On a failed read, drop the device and wait 1 second
 
 Input report `0x01` carries button state in byte 1 and rotation in bytes 2–3. Byte 3 `0x00` is clockwise; `0xFF` is counterclockwise. Parsed direction is then multiplied by the global direction setting.
 

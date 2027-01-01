@@ -653,6 +653,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Dial;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Dial uses Bluetooth to detect a connected Surface Dial.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright \U0003© 2024 Dial";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -692,6 +693,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Dial;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Dial uses Bluetooth to detect a connected Surface Dial.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright \U0003© 2024 Dial";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
