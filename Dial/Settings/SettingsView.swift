@@ -33,7 +33,7 @@ struct SettingsView: View {
                     Image(systemSymbol: .circleCircle)
                     Text("Dial Menu")
                 case .more:
-                    Image(systemSymbol: .curlybraces)
+                    Image(systemSymbol: .ellipsis)
                     Text("More…")
                 }
             }
