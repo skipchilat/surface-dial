@@ -1,0 +1,98 @@
+{
+  "object" : {
+    "artifacts" : [
+
+    ],
+    "dependencies" : [
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "defaults",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/sindresorhus/Defaults",
+          "name" : "Defaults"
+        },
+        "state" : {
+          "checkoutState" : {
+            "branch" : "main",
+            "revision" : "0f73f9401a416336931f2d598662cc524a13b21f"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "Defaults"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "launchatlogin",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/sindresorhus/LaunchAtLogin",
+          "name" : "LaunchAtLogin"
+        },
+        "state" : {
+          "checkoutState" : {
+            "branch" : "main",
+            "revision" : "d811817ce35d74872a1170c851cab243a2b8b559"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "LaunchAtLogin"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "menubarextraaccess",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/orchetect/MenuBarExtraAccess",
+          "name" : "MenuBarExtraAccess"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "f5896b47e15e114975897354c7e1082c51a2bffd",
+            "version" : "1.0.5"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "MenuBarExtraAccess"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "settingsaccess",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/orchetect/SettingsAccess",
+          "name" : "SettingsAccess"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "0fd73c8b5892e88acb13adb7f36a4ba9293a0061",
+            "version" : "1.4.0"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "SettingsAccess"
+      },
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "sfsafesymbols",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/SFSafeSymbols/SFSafeSymbols",
+          "name" : "SFSafeSymbols"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "afd0a1da4ed62bab1413caa6dd6b60a7a7089ed2",
+            "version" : "5.2.0"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "SFSafeSymbols"
+      }
+    ],
+    "prebuilts" : [
+
+    ]
+  },
+  "version" : 7
+}

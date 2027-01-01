@@ -9,6 +9,7 @@ import SwiftUI
 import SettingsAccess
 import Defaults
 import LaunchAtLogin
+import SFSafeSymbols
 
 struct MenuBarMenuView: View {
     @State var isConnected: Bool = false
@@ -84,23 +85,27 @@ struct MenuBarMenuView: View {
         
         Picker(selection: $globalSensitivity) {
             ForEach(Sensitivity.allCases) { sensitivity in
-                Text(sensitivity.title)
-                    .badge(Text(sensitivity.symbol.unicode!))
+                Label(sensitivity.title, systemSymbol: sensitivity.symbol)
             }
         } label: {
-            Text(.init(localized: .init("Menu: Sensitivity", defaultValue: "Sensitivity")))
+            Label {
+                Text(.init(localized: .init("Menu: Sensitivity", defaultValue: "Sensitivity")))
+            } icon: {
+                globalSensitivity.symbol.image
+            }
         }
-        .badge(Text(globalSensitivity.symbol.unicode!))
         
         Picker(selection: $globalDirection) {
             ForEach(Direction.allCases) { direction in
-                Text(direction.title)
-                    .badge(Text(direction.symbol.unicode!))
+                Label(direction.title, systemSymbol: direction.symbol)
             }
         } label: {
-            Text(.init(localized: .init("Menu: Direction", defaultValue: "Direction")))
+            Label {
+                Text(.init(localized: .init("Menu: Direction", defaultValue: "Direction")))
+            } icon: {
+                globalDirection.symbol.image
+            }
         }
-        .badge(Text(globalDirection.symbol.unicode!))
         
         Divider()
         

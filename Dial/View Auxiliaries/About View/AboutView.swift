@@ -17,8 +17,9 @@ struct AboutView: View {
             // MARK: - Info
             
             VStack(spacing: 5) {
-                Image(nsImage: NSImage(named: "AppIcon")!)
+                Image("Model", label: Text("Dial"))
                     .resizable()
+                    .aspectRatio(contentMode: .fit)
                     .frame(width: 120, height: 120)
                 
                 Text(Bundle.main.appName)

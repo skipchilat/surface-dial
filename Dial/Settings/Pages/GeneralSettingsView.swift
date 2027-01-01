@@ -9,6 +9,7 @@ import SwiftUI
 import TipKit
 import Defaults
 import LaunchAtLogin
+import SFSafeSymbols
 
 struct GeneralSettingsView: View {
     let connectViaBluetoothTip = ConnectViaBluetoothTip()
@@ -99,16 +100,14 @@ struct GeneralSettingsView: View {
                 Section {
                     Picker("Sensitivity", selection: $globalSensitivity) {
                         ForEach(Sensitivity.allCases) { sensitivity in
-                            Text(sensitivity.name)
-                                .badge(Text(sensitivity.symbol.unicode!))
+                            Label(sensitivity.name, systemSymbol: sensitivity.symbol)
                         }
                     }
                     .badge(Text(globalSensitivity.symbol.image))
                     
                     Picker("Direction", selection: $globalDirection) {
                         ForEach(Direction.allCases) { direction in
-                            Text(direction.name)
-                                .badge(Text(direction.symbol.unicode!))
+                            Label(direction.name, systemSymbol: direction.symbol)
                         }
                     }
                     .badge(Text(globalDirection.symbol.image))
